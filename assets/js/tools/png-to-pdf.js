@@ -12,17 +12,34 @@ export function init() {
     let imagesArr = []; // Array of { file, dataUrl }
 
     input.addEventListener('change', (e) => {
-        if(e.target.files.length > 0) {
-            Array.from(e.target.files).forEach(file => {
+        if (e.target.files.length > 0) {
+            const files = Array.from(e.target.files);
+            const validFiles = files.filter(f => f.type === 'image/png' || /\.png$/i.test(f.name));
+            if (validFiles.length < files.length) {
+                alert('Only PNG images (.png) are supported. Unsupported files were skipped.');
+            }
+            if (validFiles.length === 0) {
+                input.value = '';
+                return;
+            }
+
+            validFiles.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    imagesArr.push({ file, dataUrl: event.target.result });
-                    renderThumbs();
+                    const probe = new Image();
+                    probe.onerror = () => {
+                        alert(`"${file.name}" is corrupt or not a valid PNG image.`);
+                    };
+                    probe.onload = () => {
+                        imagesArr.push({ file, dataUrl: event.target.result });
+                        renderThumbs();
+                        dropzone.style.display = 'none';
+                        workspace.style.display = 'flex';
+                    };
+                    probe.src = event.target.result;
                 };
                 reader.readAsDataURL(file);
             });
-            dropzone.style.display = 'none';
-            workspace.style.display = 'flex';
         }
     });
 

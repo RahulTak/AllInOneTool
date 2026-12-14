@@ -220,9 +220,17 @@ export function init() {
     });
 
     function process(file) {
+        if (!file.type.startsWith('image/') && !/\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(file.name)) {
+            alert('Unsupported file format. Please upload a valid image file.');
+            input.value = '';
+            return;
+        }
         const reader = new FileReader();
         reader.onload = (e) => {
-            img.src = e.target.result;
+            img.onerror = () => {
+                alert('Unable to decode image. The file may be corrupt.');
+                input.value = '';
+            };
             img.onload = () => {
                 naturalW = img.naturalWidth;
                 naturalH = img.naturalHeight;
@@ -231,6 +239,7 @@ export function init() {
                 applyAspect();
                 setTimeout(updatePreview, 100);
             };
+            img.src = e.target.result;
         };
         reader.readAsDataURL(file);
     }

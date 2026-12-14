@@ -127,10 +127,10 @@
         
         <div class="tool-workspace">
             <div style="display:flex; justify-content:center; align-items:center; margin-bottom:1rem;">
-                <canvas id="paint-canvas" width="600" height="300" style="border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:crosshair; background:#ffffff;"></canvas>
+                <canvas id="paint-canvas" width="600" height="300" style="max-width:100%; height:auto; touch-action:none; border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:crosshair; background:#ffffff;"></canvas>
             </div>
 
-            <div class="options-grid" style="grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="options-grid" style="grid-template-columns: repeat(3, 1fr); gap:1rem;">
                 <div class="form-group">
                     <label for="paint-color">Brush Color</label>
                     <input type="color" id="paint-color" class="input-control" value="#000000" style="height:45px; padding:2px;">
@@ -138,6 +138,13 @@
                 <div class="form-group">
                     <label for="paint-width">Brush Size</label>
                     <input type="range" id="paint-width" class="input-control" min="1" max="20" value="5" style="padding:0;">
+                </div>
+                <div class="form-group">
+                    <label for="paint-format">Export Format</label>
+                    <select id="paint-format" class="input-control">
+                        <option value="image/png" selected>PNG</option>
+                        <option value="image/jpeg">JPEG</option>
+                    </select>
                 </div>
             </div>
 
