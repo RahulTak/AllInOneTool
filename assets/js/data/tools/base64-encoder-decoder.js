@@ -4,7 +4,7 @@ export const config = {
     "slug": "base64-encoder-decoder",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Base64 Encoder / Decoder – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Base64 Encoder / Decoder – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Base64 Encoder / Decoder to encode input text strings to base64 format or decode them back. Fast, accurate, and 100% client-side with z...",
     "primaryKeyword": "base64 encoder / decoder",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Base64 Encoder / Decoder completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

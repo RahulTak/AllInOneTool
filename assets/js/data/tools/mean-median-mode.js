@@ -4,7 +4,7 @@ export const config = {
     "slug": "mean-median-mode",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Mean, Median, Mode – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Mean, Median, Mode – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Mean, Median, Mode to extract averages, centers, and frequencies from lists. Fast, accurate, and 100% client-side with zero server uplo...",
     "primaryKeyword": "mean, median, mode",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Mean, Median, Mode completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

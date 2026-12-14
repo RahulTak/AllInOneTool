@@ -44,6 +44,47 @@
     font-size: 1.1rem;
 }
 
+.brand-logo-img {
+    height: 46px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    border-radius: var(--radius-xs);
+    display: block;
+}
+
+.footer-brand-logo-img {
+    height: 54px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    border-radius: var(--radius-xs);
+    display: block;
+}
+
+.logo-dark {
+    display: none;
+}
+
+.logo-light {
+    display: block;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: block;
+}
+
+[data-theme="dark"] .logo-light {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .brand-logo-img {
+        height: 38px;
+        max-width: 155px;
+    }
+}
+
 .nav-actions {
     display: flex;
     align-items: center;

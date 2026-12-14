@@ -4,7 +4,7 @@ export const config = {
     "slug": "html-to-markdown",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "HTML to Markdown – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "HTML to Markdown – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium HTML to Markdown to deconstruct html tags back into raw markdown lists. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "html to markdown",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the HTML to Markdown completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

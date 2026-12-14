@@ -56,7 +56,7 @@ function auditHtmlFile(filePath, relativePath) {
     if (relativePath !== '404.html') {
         if (!canonicalMatch || !canonicalMatch[1].trim()) {
             pageIssues.push('Missing canonical link');
-        } else if (!canonicalMatch[1].startsWith('https://allinonetool.com')) {
+        } else if (!canonicalMatch[1].startsWith('https://utilnexpro.com')) {
             pageIssues.push(`Canonical URL does not use production domain: ${canonicalMatch[1]}`);
         }
     }

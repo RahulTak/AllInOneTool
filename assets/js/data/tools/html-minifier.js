@@ -4,7 +4,7 @@ export const config = {
     "slug": "html-minifier",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "HTML Minifier – Free Developer Utility | AllInOneTool",
+    "seoTitle": "HTML Minifier – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium HTML Minifier to remove comments and empty spaces to compress html structures. Fast, accurate, and 100% client-side with zero server up...",
     "primaryKeyword": "html minifier",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the HTML Minifier completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

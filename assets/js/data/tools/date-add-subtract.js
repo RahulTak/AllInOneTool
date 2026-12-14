@@ -4,7 +4,7 @@ export const config = {
     "slug": "date-add-subtract",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Date Add / Subtract – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Date Add / Subtract – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Date Add / Subtract to add or subtract days, months, and years from any calendar date. Fast, accurate, and 100% client-side with zero s...",
     "primaryKeyword": "date add / subtract",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Date Add / Subtract completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "image-watermark",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "Add Watermark to Image – Free Image Tool | AllInOneTool",
+    "seoTitle": "Add Watermark to Image – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Add Watermark to Image to overlay custom watermark text over your images. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "add watermark to image",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Add Watermark to Image completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

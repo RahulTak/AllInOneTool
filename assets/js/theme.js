@@ -27,6 +27,18 @@ function updateThemeIcons(theme) {
     const sunElements = document.querySelectorAll('.sun-elements');
     const moonElement = document.querySelector('.moon-element');
 
+    // Sync theme-aware favicon and apple-touch-icon while keeping static fallbacks intact
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (favicon) {
+        const prefix = (favicon.getAttribute('href') || '').startsWith('../') ? '../' : './';
+        favicon.setAttribute('href', prefix + (theme === 'dark' ? 'favicon.png' : 'favicon_light.png'));
+    }
+    const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+    if (appleIcon) {
+        const prefix = (appleIcon.getAttribute('href') || '').startsWith('../') ? '../' : './';
+        appleIcon.setAttribute('href', prefix + (theme === 'dark' ? 'assets/images/utilnexpro_logo.jpg' : 'assets/images/utilnexpro_logo_light_mode.jpg'));
+    }
+
     if (!moonElement) return;
 
     if (theme === 'dark') {

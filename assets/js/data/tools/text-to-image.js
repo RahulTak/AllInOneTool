@@ -4,7 +4,7 @@ export const config = {
     "slug": "text-to-image",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "Text to Image Creator – Free Image Tool | AllInOneTool",
+    "seoTitle": "Text to Image Creator – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Text to Image Creator to render written messages as solid styled jpeg images. Fast, accurate, and 100% client-side with zero server upl...",
     "primaryKeyword": "text to image creator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Text to Image Creator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

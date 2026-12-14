@@ -4,7 +4,7 @@ export const config = {
     "slug": "html-escape-unescape",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "HTML Escape / Unescape – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "HTML Escape / Unescape – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium HTML Escape / Unescape to escape tag structures into raw characters or unescape text. Fast, accurate, and 100% client-side with zero se...",
     "primaryKeyword": "html escape / unescape",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the HTML Escape / Unescape completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

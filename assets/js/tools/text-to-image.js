@@ -28,7 +28,7 @@ export function init() {
     [text, font, size, colorFg, colorBg].forEach(el => el.addEventListener('input', render));
 
     reset.addEventListener('click', () => {
-        text.value = 'AllInOneTool';
+        text.value = 'UtilnexPro';
         font.selectedIndex = 0;
         size.value = '48';
         colorFg.value = '#ffffff';

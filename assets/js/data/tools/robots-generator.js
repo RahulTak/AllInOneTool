@@ -4,7 +4,7 @@ export const config = {
     "slug": "robots-generator",
     "category": "seo",
     "categoryName": "SEO Tools",
-    "seoTitle": "Robots.txt Generator – Free SEO Tool | AllInOneTool",
+    "seoTitle": "Robots.txt Generator – Free SEO Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Robots.txt Generator to compile standard directives to block or allow search crawler bots. Fast, accurate, and 100% client-side with ze...",
     "primaryKeyword": "robots.txt generator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Robots.txt Generator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "sql-formatter",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "SQL Formatter – Free Developer Utility | AllInOneTool",
+    "seoTitle": "SQL Formatter – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium SQL Formatter to beautify sql queries and capitalize standard syntax terms. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "sql formatter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the SQL Formatter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

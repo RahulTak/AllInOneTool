@@ -4,7 +4,7 @@ export const config = {
     "slug": "word-to-pdf",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Word to PDF Guide – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Word to PDF Guide – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Word to PDF Guide to learn how to export microsoft word documents as pdfs securely. Fast, accurate, and 100% client-side with zero serv...",
     "primaryKeyword": "word to pdf guide",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Word to PDF Guide completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "tip-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Tip Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Tip Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Tip Calculator to split dinner tips and checks evenly between guests. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "tip calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Tip Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "unix-timestamp-converter",
     "category": "converter",
     "categoryName": "Converters",
-    "seoTitle": "Unix Timestamp Converter – Convert Online Free | AllInOneTool",
+    "seoTitle": "Unix Timestamp Converter – Convert Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Unix Timestamp Converter to convert unix epoch timestamp seconds into standard dates. Fast, accurate, and 100% client-side with zero se...",
     "primaryKeyword": "unix timestamp converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Unix Timestamp Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

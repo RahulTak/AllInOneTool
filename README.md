@@ -1,4 +1,4 @@
-# AllInOneTool — Complete Suite of Client-Side Web Utilities
+# UtilnexPro — Complete Suite of Client-Side Web Utilities
 
 > **170+ Fast, Secure, 100% Client-Side In-Browser Productivity Tools Across 10 Categories**  
 > *Zero Server Uploads • Zero Tracking • Maximum Privacy • Instant Local Execution*
@@ -26,9 +26,9 @@
 
 ## 🌟 Project Overview
 
-**AllInOneTool** (`https://allinonetool.com`) is a comprehensive suite of 170 browser-based productivity utilities. Designed as a unified replacement for fragmented online converters, calculators, and file manipulation utilities, AllInOneTool runs entirely inside the user's web browser tab.
+**UtilnexPro** (`https://utilnexpro.com`) is a comprehensive suite of 170 browser-based productivity utilities. Designed as a unified replacement for fragmented online converters, calculators, and file manipulation utilities, UtilnexPro runs entirely inside the user's web browser tab.
 
-Unlike traditional web utility platforms that upload confidential documents, company spreadsheets, and personal photographs to remote servers for processing, **AllInOneTool operates on a 100% client-side architecture**. Every transformation—from PDF compression and DOCX generation to cryptographic hashing and audio spelling—is executed on your local CPU/GPU using modern web APIs.
+Unlike traditional web utility platforms that upload confidential documents, company spreadsheets, and personal photographs to remote servers for processing, **UtilnexPro operates on a 100% client-side architecture**. Every transformation—from PDF compression and DOCX generation to cryptographic hashing and audio spelling—is executed on your local CPU/GPU using modern web APIs.
 
 ### Highlights
 - **170 Production-Ready Tools**: Full coverage across Image, PDF, Text, Calculators, Unit Converters, SEO, Developer utilities, Color tools, Passwords, and General utilities.
@@ -77,10 +77,10 @@ To ensure both top-tier search engine indexing and seamless single-page applicat
 ## 📁 Directory & File Structure
 
 ```text
-AllInOneTool/
+UtilnexPro/
 ├── index.html                   # Primary portal homepage
 ├── 404.html                     # Custom user-friendly 404 page with hub navigation
-├── about.html                   # About AllInOneTool & privacy charter
+├── about.html                   # About UtilnexPro & privacy charter
 ├── contact.html                 # Contact & user feedback page
 ├── privacy-policy.html          # Comprehensive zero-upload privacy policy
 ├── terms.html                   # Terms of service and usage conditions
@@ -166,8 +166,8 @@ The platform contains **170 tools** organized across 10 core categories:
 ## 🔍 SEO & Discoverability Architecture
 
 ### Centralized SEO Catalog
-Every tool in AllInOneTool possesses a structured SEO profile housed within [`scripts/seo-catalog.js`](file:///Users/takrahul/Documents/AllInOneTool/scripts/seo-catalog.js) and mirrored in [`data/seo-catalog.json`](file:///Users/takrahul/Documents/AllInOneTool/data/seo-catalog.json):
-- **Unique Semantic Title**: Action-oriented, including primary keyword and USP (`{Tool Name} – {Action & Keywords} | AllInOneTool`).
+Every tool in UtilnexPro possesses a structured SEO profile housed within [`scripts/seo-catalog.js`](file:///Users/takrahul/Documents/UtilnexPro/scripts/seo-catalog.js) and mirrored in [`data/seo-catalog.json`](file:///Users/takrahul/Documents/UtilnexPro/data/seo-catalog.json):
+- **Unique Semantic Title**: Action-oriented, including primary keyword and USP (`{Tool Name} – {Action & Keywords} | UtilnexPro`).
 - **Meta Description**: 140–160 characters describing inputs, utility, and client-side privacy guarantee.
 - **Search Intent Analysis**: Categorized by Informational, Commercial, or Navigational intent.
 - **Structured Steps (`howToUse`)**: 4 concise instructions for crawlers and users.
@@ -176,7 +176,7 @@ Every tool in AllInOneTool possesses a structured SEO profile housed within [`sc
 - **Curated Related Tools (`relatedTools`)**: Contextually linked utilities to form dense internal link hubs.
 
 ### Automated Page Compilers
-- **Tool Pages (`scripts/generate-project.js`)**: Generates pre-rendered HTML for all 170 tools with canonical links (`https://allinonetool.com/tools/[slug].html`), robots directives, OpenGraph/Twitter cards, and semantic fallback markup.
+- **Tool Pages (`scripts/generate-project.js`)**: Generates pre-rendered HTML for all 170 tools with canonical links (`https://utilnexpro.com/tools/[slug].html`), robots directives, OpenGraph/Twitter cards, and semantic fallback markup.
 - **Category Hubs (`scripts/generate-categories.js`)**: Compiles 10 hub pages featuring tool cards, category descriptions, category FAQs, and cross-category navigation.
 - **Sitemap Generator (`scripts/generate-sitemap.js`)**: Generates `sitemap.xml` with priority hierarchy and ISO lastmod dates across all 186 indexable URLs.
 
@@ -241,19 +241,19 @@ node scripts/audit-seo.js
 The script verifies:
 1. **Title & Description Completeness**: Ensures every page has a unique title and meta description.
 2. **Duplicate Detection**: Confirms 0 duplicate titles and 0 duplicate meta descriptions across all 187 pages.
-3. **Canonical Verification**: Confirms all canonical tags strictly point to `https://allinonetool.com`.
+3. **Canonical Verification**: Confirms all canonical tags strictly point to `https://utilnexpro.com`.
 4. **Social Sharing Tags**: Validates presence of OpenGraph and Twitter card tags.
 5. **Heading Hierarchy**: Ensures exactly one `<h1>` per page.
 6. **Structured Data Validation**: Validates JSON syntax of all embedded JSON-LD scripts.
 7. **Link Integrity**: Audits all internal `href` targets against actual files on disk (0 broken links).
 
-Audit reports are automatically saved to [`SEO_AUDIT.md`](file:///Users/takrahul/Documents/AllInOneTool/SEO_AUDIT.md).
+Audit reports are automatically saved to [`SEO_AUDIT.md`](file:///Users/takrahul/Documents/UtilnexPro/SEO_AUDIT.md).
 
 ---
 
 ## 🚀 Production Deployment Guidelines
 
-AllInOneTool is designed for serverless, zero-maintenance static hosting. It can be deployed directly to:
+UtilnexPro is designed for serverless, zero-maintenance static hosting. It can be deployed directly to:
 - **Cloudflare Pages** (Recommended: global CDN edge caching, automatic Brotli compression, free SSL)
 - **Netlify**
 - **Vercel**
@@ -288,7 +288,7 @@ location ~* \.html$ {
 
 ## 🔒 Privacy & Security Guarantee
 
-AllInOneTool operates on a strict **Zero-Data Egress** architecture:
+UtilnexPro operates on a strict **Zero-Data Egress** architecture:
 
 1. **No Backend Upload Endpoints**: There are no file upload APIs, cloud storage buckets, or remote analysis services connected to processing tools.
 2. **Local Memory Allocation**: Files loaded into drop zones are accessed via `FileReader` or `URL.createObjectURL(file)` directly in browser RAM.
@@ -306,4 +306,4 @@ AllInOneTool operates on a strict **Zero-Data Egress** architecture:
 ---
 
 **Built with pride for high-performance, private, client-side web computing.**  
-*© AllInOneTool. All rights reserved.*
+*© UtilnexPro. All rights reserved.*

@@ -4,7 +4,7 @@ export const config = {
     "slug": "base64-to-image",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "Base64 to Image – Free Image Tool | AllInOneTool",
+    "seoTitle": "Base64 to Image – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Base64 to Image to render and save base64 text representations back into image files. Fast, accurate, and 100% client-side with zero se...",
     "primaryKeyword": "base64 to image",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Base64 to Image completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

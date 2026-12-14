@@ -4,7 +4,7 @@ export const config = {
     "slug": "round-image-corners",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "Round Image Corners – Free Image Tool | AllInOneTool",
+    "seoTitle": "Round Image Corners – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Round Image Corners to round the edges of any image with custom radius values. Fast, accurate, and 100% client-side with zero server up...",
     "primaryKeyword": "round image corners",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Round Image Corners completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

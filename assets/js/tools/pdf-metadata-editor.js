@@ -39,7 +39,7 @@ export function init() {
             authorInput.value = doc.getAuthor() || '';
             subjectInput.value = doc.getSubject() || '';
             keywordsInput.value = (doc.getKeywords() || '').split(';').join(', ');
-            creatorInput.value = doc.getCreator() || 'AllInOneTool';
+            creatorInput.value = doc.getCreator() || 'UtilnexPro';
             producerInput.value = doc.getProducer() || 'pdf-lib (v1.17.1)';
 
             dropzone.style.display = 'none';

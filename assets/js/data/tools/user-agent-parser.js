@@ -4,7 +4,7 @@ export const config = {
     "slug": "user-agent-parser",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "User Agent Parser – Free Developer Utility | AllInOneTool",
+    "seoTitle": "User Agent Parser – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium User Agent Parser to deconstruct browser user agent strings to inspect os and engines. Fast, accurate, and 100% client-side with zero s...",
     "primaryKeyword": "user agent parser",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the User Agent Parser completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

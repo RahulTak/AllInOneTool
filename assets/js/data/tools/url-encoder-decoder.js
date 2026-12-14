@@ -4,7 +4,7 @@ export const config = {
     "slug": "url-encoder-decoder",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "URL Encoder / Decoder – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "URL Encoder / Decoder – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium URL Encoder / Decoder to encode parameter links or decode query strings. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "url encoder / decoder",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the URL Encoder / Decoder completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

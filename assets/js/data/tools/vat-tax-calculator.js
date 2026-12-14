@@ -4,7 +4,7 @@ export const config = {
     "slug": "vat-tax-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "VAT / Sales Tax Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "VAT / Sales Tax Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium VAT / Sales Tax Calculator to calculate net, gross, and sales tax proportions. Fast, accurate, and 100% client-side with zero server up...",
     "primaryKeyword": "vat / sales tax calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the VAT / Sales Tax Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

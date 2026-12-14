@@ -4,7 +4,7 @@ export const config = {
     "slug": "pdf-to-jpg",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "PDF to JPG Converter – Free PDF Tool | AllInOneTool",
+    "seoTitle": "PDF to JPG Converter – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium PDF to JPG Converter to convert pdf document pages into high-resolution jpg images. Fast, accurate, and 100% client-side with zero serv...",
     "primaryKeyword": "pdf to jpg converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the PDF to JPG Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

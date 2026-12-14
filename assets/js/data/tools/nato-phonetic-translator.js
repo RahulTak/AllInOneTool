@@ -4,7 +4,7 @@ export const config = {
     "slug": "nato-phonetic-translator",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "NATO Phonetic Alphabet – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "NATO Phonetic Alphabet – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium NATO Phonetic Alphabet to translate word letters into spelling indicators (alpha, bravo, charlie). Fast, accurate, and 100% client-side...",
     "primaryKeyword": "nato phonetic alphabet",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the NATO Phonetic Alphabet completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

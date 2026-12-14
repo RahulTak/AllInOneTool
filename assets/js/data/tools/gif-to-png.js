@@ -4,7 +4,7 @@ export const config = {
     "slug": "gif-to-png",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "GIF to PNG Frames Extractor – Free Image Tool | AllInOneTool",
+    "seoTitle": "GIF to PNG Frames Extractor – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium GIF to PNG Frames Extractor to extract individual static png frames from gif animations. Fast, accurate, and 100% client-side with zero...",
     "primaryKeyword": "gif to png frames extractor",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the GIF to PNG Frames Extractor completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

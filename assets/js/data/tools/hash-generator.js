@@ -4,7 +4,7 @@ export const config = {
     "slug": "hash-generator",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "Hash Generator (SHA/MD5) – Free Developer Utility | AllInOneTool",
+    "seoTitle": "Hash Generator (SHA/MD5) – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium Hash Generator (SHA/MD5) to generate md5, sha-1, or sha-256 cryptographic hashes. Fast, accurate, and 100% client-side with zero server...",
     "primaryKeyword": "hash generator (sha/md5)",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Hash Generator (SHA/MD5) completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

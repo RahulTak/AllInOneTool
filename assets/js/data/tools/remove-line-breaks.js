@@ -4,7 +4,7 @@ export const config = {
     "slug": "remove-line-breaks",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Remove Line Breaks – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Remove Line Breaks – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Remove Line Breaks to clean text by collapsing extra spacing and double paragraphs. Fast, accurate, and 100% client-side with zero serv...",
     "primaryKeyword": "remove line breaks",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Remove Line Breaks completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

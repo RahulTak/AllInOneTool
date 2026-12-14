@@ -384,12 +384,7 @@ function injectToolSchemas(config) {
         "@type": "Organization",
         "name": SITE_CONFIG.name,
         "url": SITE_CONFIG.url,
-        "logo": `${SITE_CONFIG.url}/assets/images/logo.png`,
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "email": SITE_CONFIG.contact.email,
-            "contactType": "customer support"
-        }
+        "logo": `${SITE_CONFIG.url}/${SITE_CONFIG.logo?.squareUrl || 'assets/images/utilnexpro_logo.jpg'}`
     };
 
     // 2. WebSite Schema

@@ -4,7 +4,7 @@ export const config = {
     "slug": "eps-to-png",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "EPS to PNG Converter – Free Image Tool | AllInOneTool",
+    "seoTitle": "EPS to PNG Converter – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium EPS to PNG Converter to convert postscript vector drawings into raster png formats. Fast, accurate, and 100% client-side with zero serv...",
     "primaryKeyword": "eps to png converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the EPS to PNG Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

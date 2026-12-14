@@ -15,8 +15,8 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
     <header class="site-header">
         <div class="container">
             <a href="${pathPrefix}index.html" class="logo-wrapper" id="header-logo">
-                <div class="logo-icon">${SITE_CONFIG.logo.text}</div>
-                <span>${SITE_CONFIG.logo.name}</span>
+                <img src="${pathPrefix}assets/images/utilnexpro_full_brand_logo.jpg" alt="UtilnexPro - Professional Online Tools" class="brand-logo-img logo-dark" width="1024" height="571">
+                <img src="${pathPrefix}assets/images/utilnexpro_full_brand_logo_light_mode.jpg" alt="UtilnexPro - Professional Online Tools" class="brand-logo-img logo-light" width="1024" height="571">
             </a>
             
             <nav class="nav-actions" style="height: 100%; display: flex; align-items: center;">

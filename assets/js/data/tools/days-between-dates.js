@@ -4,7 +4,7 @@ export const config = {
     "slug": "days-between-dates",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Days Between Dates – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Days Between Dates – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Days Between Dates to compute exact day intervals between two calendar dates. Fast, accurate, and 100% client-side with zero server upl...",
     "primaryKeyword": "days between dates",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Days Between Dates completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

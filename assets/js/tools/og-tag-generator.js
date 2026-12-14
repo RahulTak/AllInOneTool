@@ -66,12 +66,12 @@ export function init() {
 
     reset.addEventListener('click', () => {
         title.value = 'My Website Homepage';
-        sitename.value = 'AllInOneTool';
+        sitename.value = 'UtilnexPro';
         url.value = 'https://example.com';
-        image.value = 'https://example.com/assets/banner.jpg';
+        image.value = '../assets/images/utilnexpro_full_brand_logo.jpg';
         locale.value = 'en_US';
         type.selectedIndex = 0;
-        desc.value = 'AllInOneTool provides free, secure, and client-side conversion utilities directly inside your browser memory.';
+        desc.value = 'UtilnexPro provides free, secure, and client-side conversion utilities directly inside your browser memory.';
         render();
     });
 

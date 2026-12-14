@@ -4,7 +4,7 @@ export const config = {
     "slug": "text-to-binary",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Text to Binary Converter – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Text to Binary Converter – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Text to Binary Converter to translate alphabet letters into standard binary byte sequences. Fast, accurate, and 100% client-side with z...",
     "primaryKeyword": "text to binary converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Text to Binary Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

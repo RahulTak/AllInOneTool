@@ -4,7 +4,7 @@ export const config = {
     "slug": "world-clock",
     "category": "misc",
     "categoryName": "Miscellaneous Tools",
-    "seoTitle": "World Clock – Free Online Tool | AllInOneTool",
+    "seoTitle": "World Clock – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium World Clock to view current dates and times across major time zones. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "world clock",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the World Clock completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

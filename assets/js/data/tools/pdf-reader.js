@@ -4,7 +4,7 @@ export const config = {
     "slug": "pdf-reader",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "PDF Reader Panel – Free PDF Tool | AllInOneTool",
+    "seoTitle": "PDF Reader Panel – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium PDF Reader Panel to read and view pdf files directly in a clean browser workspace. Fast, accurate, and 100% client-side with zero serve...",
     "primaryKeyword": "pdf reader panel",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the PDF Reader Panel completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

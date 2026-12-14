@@ -4,7 +4,7 @@ export const config = {
     "slug": "json-to-csv",
     "category": "converter",
     "categoryName": "Converters",
-    "seoTitle": "JSON to CSV Converter – Convert Online Free | AllInOneTool",
+    "seoTitle": "JSON to CSV Converter – Convert Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium JSON to CSV Converter to export nested json fields as csv spreadsheet files. Fast, accurate, and 100% client-side with zero server uplo...",
     "primaryKeyword": "json to csv converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the JSON to CSV Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

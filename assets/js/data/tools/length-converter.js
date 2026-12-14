@@ -4,7 +4,7 @@ export const config = {
     "slug": "length-converter",
     "category": "converter",
     "categoryName": "Converters",
-    "seoTitle": "Length Converter – Convert Online Free | AllInOneTool",
+    "seoTitle": "Length Converter – Convert Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Length Converter to convert units of length (meters, miles, inches, feet). Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "length converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Length Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

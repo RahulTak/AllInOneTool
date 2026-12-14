@@ -4,7 +4,7 @@ export const config = {
     "slug": "meta-tags-generator",
     "category": "seo",
     "categoryName": "SEO Tools",
-    "seoTitle": "Meta Tags Generator – Free SEO Tool | AllInOneTool",
+    "seoTitle": "Meta Tags Generator – Free SEO Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Meta Tags Generator to compile standard seo, og, and twitter card meta elements. Fast, accurate, and 100% client-side with zero server...",
     "primaryKeyword": "meta tags generator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Meta Tags Generator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

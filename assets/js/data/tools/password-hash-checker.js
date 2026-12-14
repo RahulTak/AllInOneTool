@@ -4,7 +4,7 @@ export const config = {
     "slug": "password-hash-checker",
     "category": "password",
     "categoryName": "Password Tools",
-    "seoTitle": "Password Hash Checker – Free Online Tool | AllInOneTool",
+    "seoTitle": "Password Hash Checker – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Password Hash Checker to verify hashes or compute local sha/md5 check values. Fast, accurate, and 100% client-side with zero server upl...",
     "primaryKeyword": "password hash checker",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Password Hash Checker completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",
