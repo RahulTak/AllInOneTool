@@ -1,8 +1,22 @@
 import { SITE_CONFIG } from '../constants/site.js';
 import { CATEGORIES } from '../data/categories.js';
 
+const CATEGORY_SLUGS = {
+    image: 'image-tools',
+    pdf: 'pdf-tools',
+    text: 'text-tools',
+    calculator: 'calculators',
+    converter: 'converters',
+    seo: 'seo-tools',
+    developer: 'developer-tools',
+    color: 'color-tools',
+    password: 'password-tools',
+    misc: 'miscellaneous-tools'
+};
+
 function initMobileMenu() {
     const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close-btn');
     const mobileMenu = document.getElementById('mobile-nav-menu');
     if (!menuBtn || !mobileMenu || menuBtn.dataset.bound === 'true') return;
     menuBtn.dataset.bound = 'true';
@@ -20,6 +34,24 @@ function initMobileMenu() {
     menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         toggleMenu();
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMenu();
+            menuBtn.focus();
+        });
+    }
+
+    mobileMenu.querySelectorAll('.mobile-cat-trigger').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const item = trigger.closest('.mobile-cat-item');
+            if (!item) return;
+            const isExpanded = item.classList.toggle('expanded');
+            trigger.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        });
     });
 
     mobileMenu.querySelectorAll('a').forEach(link => {
@@ -41,14 +73,45 @@ function initMobileMenu() {
 }
 
 export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = []) {
-    // Helper to get tools under a category
+    // Helper to get tools under a category for desktop mega-menu
     const getTools = (catId, limit = 10) => {
         const list = toolsSummary.filter(t => t.category === catId);
+        const catSlug = CATEGORY_SLUGS[catId] || `${catId}-tools`;
         let items = list.slice(0, limit).map(t => `<a href="${pathPrefix}tools/${t.slug}.html" class="mega-menu-link">${t.name}</a>`);
         if (list.length > limit) {
-            items.push(`<a href="${pathPrefix}index.html#category-${catId}" class="mega-menu-link" style="font-weight: 700; color: var(--primary-color);">View all (${list.length}) →</a>`);
+            items.push(`<a href="${pathPrefix}categories/${catSlug}.html" class="mega-menu-link" style="font-weight: 700; color: var(--primary-color);">View all (${list.length}) →</a>`);
         }
         return items.join('');
+    };
+
+    // Helper to render clickable category heading for desktop mega-menu
+    const renderDesktopCatTitle = (catId, label, extraStyle = '') => {
+        const catSlug = CATEGORY_SLUGS[catId] || `${catId}-tools`;
+        const styleAttr = extraStyle ? ` style="${extraStyle}"` : '';
+        return `<h4 class="mega-menu-title"${styleAttr}><a href="${pathPrefix}categories/${catSlug}.html" class="mega-menu-cat-link">${label}</a></h4>`;
+    };
+
+    // Helper to render mobile accordion categories with all tools + View All link
+    const renderMobileCategories = () => {
+        return CATEGORIES.map(cat => {
+            const catTools = toolsSummary.filter(t => t.category === cat.id);
+            const catSlug = CATEGORY_SLUGS[cat.id] || `${cat.id}-tools`;
+            return `
+            <div class="mobile-cat-item">
+                <button type="button" class="mobile-cat-trigger" aria-expanded="false" aria-controls="mobile-cat-panel-${cat.id}">
+                    <span class="mobile-cat-label">
+                        <span>${cat.icon}</span>
+                        <span>${cat.name}</span>
+                        <span class="mobile-cat-count">(${catTools.length})</span>
+                    </span>
+                    <span class="mobile-cat-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="mobile-cat-panel" id="mobile-cat-panel-${cat.id}">
+                    ${catTools.map(t => `<a href="${pathPrefix}tools/${t.slug}.html" class="mobile-tool-link">${t.name}</a>`).join('')}
+                    <a href="${pathPrefix}categories/${catSlug}.html" class="mobile-tool-link mobile-view-all-link">View all ${cat.name} (${catTools.length}) →</a>
+                </div>
+            </div>`;
+        }).join('');
     };
 
     queueMicrotask(initMobileMenu);
@@ -72,11 +135,11 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                         <div class="mega-menu">
                             <!-- Column 1: Image & Color -->
                             <div class="mega-menu-column">
-                                <h4 class="mega-menu-title">🖼️ Image Tools</h4>
+                                ${renderDesktopCatTitle('image', '🖼️ Image Tools')}
                                 <div class="mega-menu-links">
                                     ${getTools('image')}
                                 </div>
-                                <h4 class="mega-menu-title" style="margin-top: 1rem;">🎨 Color Tools</h4>
+                                ${renderDesktopCatTitle('color', '🎨 Color Tools', 'margin-top: 1rem;')}
                                 <div class="mega-menu-links">
                                     ${getTools('color')}
                                 </div>
@@ -84,11 +147,11 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                             
                             <!-- Column 2: PDF & Misc -->
                             <div class="mega-menu-column">
-                                <h4 class="mega-menu-title">📄 PDF Tools</h4>
+                                ${renderDesktopCatTitle('pdf', '📄 PDF Tools')}
                                 <div class="mega-menu-links">
                                     ${getTools('pdf')}
                                 </div>
-                                <h4 class="mega-menu-title" style="margin-top: 1rem;">⚙️ Miscellaneous</h4>
+                                ${renderDesktopCatTitle('misc', '⚙️ Miscellaneous', 'margin-top: 1rem;')}
                                 <div class="mega-menu-links">
                                     ${getTools('misc')}
                                 </div>
@@ -96,11 +159,11 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                             
                             <!-- Column 3: Text & SEO -->
                             <div class="mega-menu-column">
-                                <h4 class="mega-menu-title">✍️ Text Tools</h4>
+                                ${renderDesktopCatTitle('text', '✍️ Text Tools')}
                                 <div class="mega-menu-links">
                                     ${getTools('text')}
                                 </div>
-                                <h4 class="mega-menu-title" style="margin-top: 1rem;">📈 SEO Tools</h4>
+                                ${renderDesktopCatTitle('seo', '📈 SEO Tools', 'margin-top: 1rem;')}
                                 <div class="mega-menu-links">
                                     ${getTools('seo')}
                                 </div>
@@ -108,11 +171,11 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                             
                             <!-- Column 4: Calculators & Passwords -->
                             <div class="mega-menu-column">
-                                <h4 class="mega-menu-title">🧮 Calculators</h4>
+                                ${renderDesktopCatTitle('calculator', '🧮 Calculators')}
                                 <div class="mega-menu-links">
                                     ${getTools('calculator')}
                                 </div>
-                                <h4 class="mega-menu-title" style="margin-top: 1rem;">🔑 Passwords</h4>
+                                ${renderDesktopCatTitle('password', '🔑 Passwords', 'margin-top: 1rem;')}
                                 <div class="mega-menu-links">
                                     ${getTools('password')}
                                 </div>
@@ -120,11 +183,11 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                             
                             <!-- Column 5: Converters & Developer -->
                             <div class="mega-menu-column">
-                                <h4 class="mega-menu-title">🔄 Converters</h4>
+                                ${renderDesktopCatTitle('converter', '🔄 Converters')}
                                 <div class="mega-menu-links">
                                     ${getTools('converter')}
                                 </div>
-                                <h4 class="mega-menu-title" style="margin-top: 1rem;">💻 Developer</h4>
+                                ${renderDesktopCatTitle('developer', '💻 Developer', 'margin-top: 1rem;')}
                                 <div class="mega-menu-links">
                                     ${getTools('developer')}
                                 </div>
@@ -172,6 +235,15 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
 
         <!-- Mobile Navigation Drawer -->
         <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobile Navigation">
+            <div class="mobile-nav-header">
+                <span class="mobile-nav-title">Navigation</span>
+                <button type="button" class="btn btn-icon mobile-menu-close-btn" id="mobile-menu-close-btn" aria-label="Close Navigation Menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
             <div class="mobile-nav-section">
                 <a href="${pathPrefix}index.html" class="mobile-nav-link">Home</a>
                 <a href="${pathPrefix}about.html" class="mobile-nav-link">About</a>
@@ -180,7 +252,7 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
             <div class="mobile-nav-section">
                 <div class="mobile-nav-heading">Categories</div>
                 <div class="mobile-nav-categories">
-                    ${CATEGORIES.map(cat => `<a href="${pathPrefix}index.html#category-${cat.id}" class="mobile-nav-link mobile-nav-cat-link"><span>${cat.icon}</span><span>${cat.name}</span></a>`).join('')}
+                    ${renderMobileCategories()}
                 </div>
             </div>
         </nav>
