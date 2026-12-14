@@ -1,4 +1,44 @@
 import { SITE_CONFIG } from '../constants/site.js';
+import { CATEGORIES } from '../data/categories.js';
+
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-nav-menu');
+    if (!menuBtn || !mobileMenu || menuBtn.dataset.bound === 'true') return;
+    menuBtn.dataset.bound = 'true';
+
+    const closeMenu = () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    const toggleMenu = () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
+
+    menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+            closeMenu();
+            menuBtn.focus();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            closeMenu();
+        }
+    });
+}
 
 export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = []) {
     // Helper to get tools under a category
@@ -11,6 +51,8 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
         return items.join('');
     };
 
+    queueMicrotask(initMobileMenu);
+
     return `
     <header class="site-header">
         <div class="container">
@@ -21,7 +63,7 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
             
             <nav class="nav-actions" style="height: 100%; display: flex; align-items: center;">
                 <!-- Desktop Navigation Links -->
-                <div style="display: flex; gap: 1.5rem; margin-right: 1.5rem; align-items: center; height: 100%;" class="desktop-nav">
+                <div class="desktop-nav">
                     <a href="${pathPrefix}index.html" style="font-weight: 500; font-size: 0.95rem;">Home</a>
                     
                     <!-- Dynamic Categories Mega-Menu Dropdown (All 10 Categories) -->
@@ -116,8 +158,32 @@ export function renderHeader(activePath = '/', pathPrefix = '', toolsSummary = [
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="moon-element"></path>
                     </svg>
                 </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button class="btn btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
             </nav>
         </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobile Navigation">
+            <div class="mobile-nav-section">
+                <a href="${pathPrefix}index.html" class="mobile-nav-link">Home</a>
+                <a href="${pathPrefix}about.html" class="mobile-nav-link">About</a>
+                <a href="${pathPrefix}contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+            <div class="mobile-nav-section">
+                <div class="mobile-nav-heading">Categories</div>
+                <div class="mobile-nav-categories">
+                    ${CATEGORIES.map(cat => `<a href="${pathPrefix}index.html#category-${cat.id}" class="mobile-nav-link mobile-nav-cat-link"><span>${cat.icon}</span><span>${cat.name}</span></a>`).join('')}
+                </div>
+            </div>
+        </nav>
     </header>
     `;
 }
