@@ -5,7 +5,7 @@ import { renderSidebar } from './components/sidebar.js';
 import { renderBreadcrumbs } from './components/breadcrumbs.js';
 import { renderFaq, initFaqAccordion } from './components/faq.js';
 import { renderRelatedTools, recordToolVisit } from './components/related-tools.js';
-import { initSearch } from './components/search-box.js';
+import { initSearch, initGlobalSearch } from './components/search-box.js';
 import { SITE_CONFIG } from './constants/site.js';
 import { CATEGORIES } from './data/categories.js';
 import { renderToolCard } from './components/tool-card.js';
@@ -50,15 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const sidebarSearchSuggestions = document.getElementById('sidebar-search-suggestions');
 
     if (globalSearchBtn) {
-        globalSearchBtn.addEventListener('click', () => {
-            // Focus on sidebar search if exists or show alert/search overlay
-            if (sidebarSearchInput) {
-                sidebarSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                sidebarSearchInput.focus();
-            } else {
-                alert('Use the homepage search to find tools instantly!');
-            }
-        });
+        initGlobalSearch(globalSearchBtn, toolsSummary, pathPrefix);
     }
 
     if (sidebarSearchInput && sidebarSearchSuggestions) {
