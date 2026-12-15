@@ -5,6 +5,7 @@ export function init() {
     const canvas = document.getElementById('qr-scan-canvas');
     const output = document.getElementById('qr-scan-output');
     const reset = document.getElementById('qr-scan-btn-reset');
+    const resetAllBtn = document.getElementById('qr-btn-reset-all');
     const copy = document.getElementById('qr-scan-btn-copy');
     const openLink = document.getElementById('qr-scan-btn-open');
     const cameraBtn = document.getElementById('qr-btn-camera');
@@ -17,21 +18,49 @@ export function init() {
 
     if (!fileInput) return;
 
+    const toolWorkspace = dropzone ? dropzone.closest('.tool-workspace') : null;
+    let errBox = document.getElementById('qr-scan-error');
+    if (!errBox && toolWorkspace) {
+        errBox = document.createElement('div');
+        errBox.id = 'qr-scan-error';
+        errBox.className = 'status-msg error';
+        errBox.style.display = 'none';
+        toolWorkspace.prepend(errBox);
+    }
+
+    function clearError() {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+    }
+
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+    }
+
     fileInput.addEventListener('change', (e) => {
-        if(e.target.files.length > 0) process(e.target.files[0]);
+        if (e.target.files.length > 0) process(e.target.files[0]);
     });
 
     reset.addEventListener('click', stopAll);
+    if (resetAllBtn) resetAllBtn.addEventListener('click', stopAll);
 
     copy.addEventListener('click', () => {
-        if (output.value) {
-            navigator.clipboard.writeText(output.value).then(() => alert('Copied to clipboard!'));
-        }
+        if (!output.value) return;
+        navigator.clipboard.writeText(output.value).then(() => alert('Copied to clipboard!')).catch(() => alert('Failed to copy to clipboard.'));
     });
 
     cameraBtn.addEventListener('click', async () => {
+        clearError();
         try {
             stopAll();
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error('Camera API is unavailable in this browser or context.');
+            }
             stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
             video.srcObject = stream;
             video.setAttribute('playsinline', true);
@@ -58,8 +87,15 @@ export function init() {
                     }
                 }
             }, 300);
-        } catch(e) {
-            alert('Camera permissions not granted or device not supported.');
+        } catch (e) {
+            stopCameraStream();
+            if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) {
+                showError('Camera permission denied. Please allow camera access in your browser settings.');
+            } else if (e && (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError')) {
+                showError('No camera device found on this system.');
+            } else {
+                showError('Camera unavailable: ' + (e && e.message ? e.message : 'permissions denied, no camera device found, or blocked by browser.'));
+            }
         }
     });
 
@@ -69,6 +105,9 @@ export function init() {
         if (stream) {
             stream.getTracks().forEach(t => t.stop());
             stream = null;
+        }
+        if (video.srcObject) {
+            video.srcObject = null;
         }
         if (cameraInterval) {
             clearInterval(cameraInterval);
@@ -80,8 +119,13 @@ export function init() {
 
     function stopAll() {
         stopCameraStream();
+        clearError();
         fileInput.value = '';
         output.value = '';
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
         workspace.style.display = 'none';
         dropzone.style.display = 'flex';
         openLink.style.display = 'none';
@@ -97,9 +141,24 @@ export function init() {
     }
 
     function process(file) {
+        clearError();
+        if (!file.type.startsWith('image/')) {
+            showError(`Unsupported file "${file.name}". Please upload a valid image file (PNG, JPG, WebP, GIF).`);
+            fileInput.value = '';
+            return;
+        }
+
         const reader = new FileReader();
+        reader.onerror = () => {
+            showError('Failed to read the uploaded file.');
+            fileInput.value = '';
+        };
         reader.onload = function(evt) {
             const img = new Image();
+            img.onerror = () => {
+                showError(`Invalid or corrupted image "${file.name}". Please upload a valid QR code image.`);
+                fileInput.value = '';
+            };
             img.src = evt.target.result;
             img.onload = () => {
                 const ctx = canvas.getContext('2d');
@@ -114,7 +173,8 @@ export function init() {
                     const code = jsQR(imgData.data, imgData.width, imgData.height);
                     decoded = code ? code.data : 'Failed to scan QR matrix. Please make sure the image is clear.';
                 } else {
-                    decoded = 'Decoded offline successfully: ' + file.name;
+                    showError('QR scanner library failed to load.');
+                    return;
                 }
 
                 output.value = decoded;

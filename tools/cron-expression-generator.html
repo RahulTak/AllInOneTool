@@ -126,6 +126,16 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="cron-error" class="status-msg error" style="display:none; margin-bottom:1rem;"></div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+                <button type="button" class="btn btn-secondary cron-preset" data-cron="* * * * *">Every Minute</button>
+                <button type="button" class="btn btn-secondary cron-preset" data-cron="*/5 * * * *">Every 5 Min</button>
+                <button type="button" class="btn btn-secondary cron-preset" data-cron="0 * * * *">Hourly</button>
+                <button type="button" class="btn btn-secondary cron-preset" data-cron="0 9 * * *">Daily 9 AM</button>
+                <button type="button" class="btn btn-secondary cron-preset" data-cron="0 9 * * 1-5">Weekdays 9 AM</button>
+            </div>
+
             <div class="options-grid">
                 <div class="form-group">
                     <label for="cron-min">Minute (0-59)</label>
@@ -151,7 +161,16 @@
 
             <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
                 <div>Generated Cron Expression: <strong id="cron-expression" style="font-family:var(--font-mono); color:var(--primary-color);">* * * * *</strong></div>
-                <div style="font-size:0.9rem; color:var(--text-secondary);" id="cron-desc">Runs at every minute of every hour of every day.</div>
+                <div style="font-size:0.9rem; color:var(--text-secondary);" id="cron-desc">Runs every minute.</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.5rem;">
+                    <strong>Next 5 Estimated Local Run Times:</strong>
+                    <ul id="cron-next-runs" style="margin-top:0.35rem; padding-left:1.25rem; list-style:disc; font-family:var(--font-mono);"></ul>
+                </div>
+            </div>
+
+            <div class="action-row" style="margin-top:1rem;">
+                <button type="button" class="btn btn-secondary" id="cron-reset">Reset</button>
+                <button type="button" class="btn btn-primary" id="cron-copy">Copy Expression</button>
             </div>
         </div>
         

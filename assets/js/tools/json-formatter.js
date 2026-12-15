@@ -77,7 +77,12 @@ export function init() {
 
     beauty.addEventListener('click', () => {
         let val = input.value.trim();
-        if (!val) return;
+        if (!val) {
+            output.value = '';
+            errorMsg.style.display = 'none';
+            actionRow.style.display = 'none';
+            return;
+        }
         val = preprocessInput(val);
         try {
             let parsed = JSON.parse(val);
@@ -93,7 +98,12 @@ export function init() {
 
     mini.addEventListener('click', () => {
         let val = input.value.trim();
-        if (!val) return;
+        if (!val) {
+            output.value = '';
+            errorMsg.style.display = 'none';
+            actionRow.style.display = 'none';
+            return;
+        }
         val = preprocessInput(val);
         try {
             let parsed = JSON.parse(val);

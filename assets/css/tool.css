@@ -216,6 +216,17 @@ textarea.input-control {
         padding: 1rem;
         gap: 1rem;
     }
+
+    .calc-container {
+        padding: 0.75rem !important;
+        width: 100%;
+    }
+
+    .calc-container .calc-btn {
+        padding: 0.625rem 0.25rem;
+        min-width: 0;
+        font-size: 0.875rem;
+    }
 }
 
 @media (max-width: 359px) {

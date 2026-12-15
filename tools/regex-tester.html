@@ -156,7 +156,13 @@
 
             <div class="form-group">
                 <label>Captured Groups / Index Details</label>
-                <div id="regex-groups-val" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem; min-height:60px; font-size:0.85rem;">-</div>
+                <div id="regex-groups-val" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem; min-height:60px; font-size:0.85rem; white-space:pre-wrap;">-</div>
+            </div>
+
+            <div class="action-row" style="margin-top:1rem;">
+                <button type="button" class="btn btn-secondary" id="regex-clear">Clear</button>
+                <button type="button" class="btn btn-secondary" id="regex-reset">Reset</button>
+                <button type="button" class="btn btn-primary" id="regex-copy">Copy Matches</button>
             </div>
         </div>
         
