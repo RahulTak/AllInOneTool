@@ -126,8 +126,11 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="ctj-error" class="status-msg error" style="display:none; margin-bottom:1rem;"></div>
+
             <div class="form-group">
-                <textarea id="csv-val" class="input-control" placeholder="name,age\nJohn,30\nSarah,25" style="min-height: 150px; font-family:var(--font-mono); font-size:0.85rem;"></textarea>
+                <label for="csv-val">CSV Input</label>
+                <textarea id="csv-val" class="input-control" placeholder='name,age&#10;"Alice, Jr.",30&#10;Sarah,25' style="min-height: 150px; font-family:var(--font-mono); font-size:0.85rem;"></textarea>
             </div>
 
             <div class="form-group">
@@ -136,7 +139,11 @@
             </div>
 
             <div class="action-row">
-                <button class="btn btn-primary" id="csv-btn-convert">Convert CSV to JSON</button>
+                <button type="button" class="btn btn-secondary" id="csv-btn-clear">Clear</button>
+                <button type="button" class="btn btn-secondary" id="csv-btn-reset">Reset Example</button>
+                <button type="button" class="btn btn-primary" id="csv-btn-convert">Convert CSV to JSON</button>
+                <button type="button" class="btn btn-secondary" id="csv-btn-download">Download JSON</button>
+                <button type="button" class="btn btn-primary" id="csv-btn-copy">Copy JSON</button>
             </div>
         </div>
         

@@ -126,20 +126,34 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
-                <div class="form-group">
-                    <label for="text-input">Input Area</label>
-                    <textarea class="input-control" id="text-input" placeholder="Type or paste your content here..." style="min-height: 150px;"></textarea>
+                <div id="epoch-error" class="status-msg error" style="display:none; margin-bottom:1rem;"></div>
+
+                <div class="options-grid" style="margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label for="text-input">Unix Timestamp (sec/ms) or UTC Date</label>
+                        <input type="text" class="input-control" id="text-input" value="1700000000" placeholder="e.g. 1700000000 or 2023-11-14 22:13:20">
+                    </div>
+                    <div class="form-group">
+                        <label for="epoch-unit">Timestamp Unit (for numeric input)</label>
+                        <select class="input-control" id="epoch-unit">
+                            <option value="auto" selected>Auto-detect (Seconds / Milliseconds)</option>
+                            <option value="s">Seconds (s)</option>
+                            <option value="ms">Milliseconds (ms)</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="text-output">Result Output</label>
-                    <div class="output-display" id="text-output" style="min-height: 100px;"></div>
+                    <label for="text-output">UTC Conversion Result</label>
+                    <div class="output-display" id="text-output" style="min-height: 110px; font-family: var(--font-mono); white-space: pre-wrap;"></div>
                 </div>
 
                 <div class="action-row">
-                    <button class="btn btn-secondary" id="clear-text">Clear</button>
-                    <button class="btn btn-primary" id="process-text">Process Text</button>
-                    <button class="btn btn-secondary" id="copy-text">Copy</button>
+                    <button type="button" class="btn btn-secondary" id="epoch-now">Now (UTC)</button>
+                    <button type="button" class="btn btn-secondary" id="clear-text">Clear</button>
+                    <button type="button" class="btn btn-secondary" id="reset-text">Reset</button>
+                    <button type="button" class="btn btn-primary" id="process-text">Convert</button>
+                    <button type="button" class="btn btn-secondary" id="copy-text">Copy</button>
                 </div>
             </div>
             

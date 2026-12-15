@@ -126,20 +126,23 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="ntw-error" class="status-msg error" style="display:none; margin-bottom:1rem;"></div>
+
                 <div class="form-group">
-                    <label for="text-input">Input Area</label>
-                    <textarea class="input-control" id="text-input" placeholder="Type or paste your content here..." style="min-height: 150px;"></textarea>
+                    <label for="text-input">Number Input (up to ±999,999,999,999,999, decimals supported)</label>
+                    <input type="text" class="input-control" id="text-input" value="1234567" placeholder="e.g. 1234567, -42, 12.34">
                 </div>
 
                 <div class="form-group">
-                    <label for="text-output">Result Output</label>
-                    <div class="output-display" id="text-output" style="min-height: 100px;"></div>
+                    <label for="text-output">English Words</label>
+                    <div class="output-display" id="text-output" style="min-height: 100px; font-weight: 600;"></div>
                 </div>
 
                 <div class="action-row">
-                    <button class="btn btn-secondary" id="clear-text">Clear</button>
-                    <button class="btn btn-primary" id="process-text">Process Text</button>
-                    <button class="btn btn-secondary" id="copy-text">Copy</button>
+                    <button type="button" class="btn btn-secondary" id="clear-text">Clear</button>
+                    <button type="button" class="btn btn-secondary" id="reset-text">Reset</button>
+                    <button type="button" class="btn btn-primary" id="process-text">Convert to Words</button>
+                    <button type="button" class="btn btn-secondary" id="copy-text">Copy</button>
                 </div>
             </div>
             
