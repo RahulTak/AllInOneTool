@@ -81,6 +81,9 @@ export function init() {
             if (isNaN(cr) || cr <= 0) {
                 errBox.textContent = 'Please enter a valid credit number (> 0) for each course.';
                 errBox.style.display = 'block';
+                resGpa.textContent = '-';
+                resCredits.textContent = '-';
+                resPoints.textContent = '-';
                 return;
             }
             totalCredits += cr;

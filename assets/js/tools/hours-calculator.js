@@ -54,9 +54,32 @@ export function init() {
         return (parseInt(parts[0], 10) * 60) + parseInt(parts[1], 10);
     }
 
+    function clearTotals() {
+        totHoursEl.textContent = '-';
+        regOtEl.textContent = '-';
+        estPayEl.textContent = '-';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
+
+        const rawRate = rateInput.value.trim();
+        const rate = rawRate === '' ? 0 : parseFloat(rawRate);
+        const otThreshold = parseFloat(otInput.value);
+
+        if (isNaN(rate) || rate < 0) {
+            errBox.textContent = 'Hourly pay rate cannot be negative.';
+            errBox.style.display = 'block';
+            clearTotals();
+            return;
+        }
+        if (isNaN(otThreshold) || otThreshold < 0) {
+            errBox.textContent = 'Overtime threshold must be 0 or greater.';
+            errBox.style.display = 'block';
+            clearTotals();
+            return;
+        }
 
         const inInputs = rowsBody.querySelectorAll('.hc-in');
         const outInputs = rowsBody.querySelectorAll('.hc-out');
@@ -66,14 +89,26 @@ export function init() {
         let totalMinutes = 0;
 
         for (let i = 0; i < inInputs.length; i++) {
-            const inM = timeToMinutes(inInputs[i].value);
-            const outM = timeToMinutes(outInputs[i].value);
-            const brk = parseInt(breakInputs[i].value, 10) || 0;
+            const rawBrk = breakInputs[i].value.trim();
+            const brk = rawBrk === '' ? 0 : parseInt(rawBrk, 10);
 
             if (!inInputs[i].value || !outInputs[i].value) {
                 totalCells[i].textContent = '0.00h';
-                continue;
+                errBox.textContent = 'Please enter valid Clock In and Clock Out times for every shift row.';
+                errBox.style.display = 'block';
+                clearTotals();
+                return;
             }
+            if (isNaN(brk) || brk < 0) {
+                totalCells[i].textContent = '0.00h';
+                errBox.textContent = 'Break minutes cannot be negative.';
+                errBox.style.display = 'block';
+                clearTotals();
+                return;
+            }
+
+            const inM = timeToMinutes(inInputs[i].value);
+            const outM = timeToMinutes(outInputs[i].value);
 
             // Overnight shift support: if out < in, add 24 hours (1440 mins)
             let diff = outM - inM;
@@ -89,8 +124,6 @@ export function init() {
         }
 
         const totalHours = totalMinutes / 60;
-        const otThreshold = parseFloat(otInput.value) || 40;
-        const rate = parseFloat(rateInput.value) || 0;
 
         let regHours = Math.min(totalHours, otThreshold);
         let otHours = Math.max(0, totalHours - otThreshold);

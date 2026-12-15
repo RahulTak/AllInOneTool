@@ -331,3 +331,30 @@ textarea.input-control {
     color: var(--text-secondary);
     font-size: 0.85rem;
 }
+
+@media (max-width: 640px) {
+    .tool-workspace .bmi-imperial-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .hc-table thead {
+        display: none;
+    }
+
+    .hc-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .hc-table tbody td {
+        display: block;
+        width: 100%;
+        padding: 0 !important;
+    }
+
+    .hc-table tbody td:first-child {
+        grid-column: 1 / -1;
+    }
+}

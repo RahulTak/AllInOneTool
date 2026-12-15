@@ -17,6 +17,13 @@ export function init() {
         return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    function clearResults() {
+        resFinal.textContent = '-';
+        resInterest.textContent = '-';
+        resEar.textContent = '-';
+        tableBody.innerHTML = '';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
@@ -29,16 +36,19 @@ export function init() {
         if (isNaN(P) || P <= 0) {
             errBox.textContent = 'Please enter a valid Principal Amount greater than 0.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
         if (isNaN(R) || R < 0) {
             errBox.textContent = 'Please enter a valid Interest Rate (0% or greater).';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
         if (isNaN(T) || T <= 0) {
             errBox.textContent = 'Please enter a valid Time Duration greater than 0.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

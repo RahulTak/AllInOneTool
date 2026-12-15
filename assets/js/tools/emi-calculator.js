@@ -11,17 +11,53 @@ export function init() {
 
     if (!amountInput) return;
 
-    function calculate() {
-        const P = parseFloat(amountInput.value) || 0;
-        const rAnnual = parseFloat(rateInput.value) || 0;
-        const tenure = parseFloat(tenureInput.value) || 0;
+    let errBox = document.getElementById('emi-error');
+    if (!errBox && panel && panel.parentNode) {
+        errBox = document.createElement('div');
+        errBox.id = 'emi-error';
+        errBox.className = 'status-msg error';
+        errBox.style.display = 'none';
+        panel.parentNode.insertBefore(errBox, panel);
+    }
 
-        if (P <= 0 || rAnnual <= 0 || tenure <= 0) return;
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+        panel.style.display = 'none';
+        tableBody.innerHTML = '';
+    }
+
+    function calculate() {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+
+        const P = parseFloat(amountInput.value);
+        const rAnnual = parseFloat(rateInput.value);
+        const tenure = parseFloat(tenureInput.value);
+
+        if (isNaN(P) || P <= 0) {
+            showError('Please enter a valid Loan Amount greater than 0.');
+            return;
+        }
+        if (isNaN(rAnnual) || rAnnual < 0) {
+            showError('Please enter a valid Interest Rate (0% or greater).');
+            return;
+        }
+        if (isNaN(tenure) || tenure <= 0) {
+            showError('Please enter a valid Loan Tenure greater than 0.');
+            return;
+        }
 
         const r = rAnnual / 12 / 100;
         const n = tenureType.value === 'years' ? tenure * 12 : tenure;
 
-        const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        const emi = r === 0
+            ? P / n
+            : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
         const total = emi * n;
         const interest = total - P;
 

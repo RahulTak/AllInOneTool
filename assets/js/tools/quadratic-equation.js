@@ -30,6 +30,16 @@ export function init() {
         return s + ' = 0';
     }
 
+    function clearResults() {
+        eqDisplay.textContent = '-';
+        r1El.textContent = '-';
+        r2El.textContent = '-';
+        discEl.textContent = '-';
+        natureEl.textContent = '-';
+        vertexEl.textContent = '-';
+        dirEl.textContent = '-';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
@@ -41,12 +51,14 @@ export function init() {
         if (isNaN(a) || isNaN(b) || isNaN(c)) {
             errBox.textContent = 'Please enter valid numeric coefficients for a, b, and c.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 
         if (a === 0) {
             errBox.textContent = 'Coefficient "a" cannot be 0 in a quadratic equation (ax² + bx + c = 0). When a = 0, this is a linear equation.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

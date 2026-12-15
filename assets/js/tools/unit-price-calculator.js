@@ -3,6 +3,8 @@ export function init() {
     const qtyA = document.getElementById('p-qty-a');
     const priceB = document.getElementById('p-price-b');
     const qtyB = document.getElementById('p-qty-b');
+    const resetBtn = document.getElementById('unit-price-reset');
+    const errBox = document.getElementById('unit-price-error');
 
     const costA = document.getElementById('unit-cost-a');
     const costB = document.getElementById('unit-cost-b');
@@ -10,13 +12,36 @@ export function init() {
 
     if (!priceA) return;
 
-    function calculate() {
-        const pA = parseFloat(priceA.value) || 0;
-        const qA = parseFloat(qtyA.value) || 0;
-        const pB = parseFloat(priceB.value) || 0;
-        const qB = parseFloat(qtyB.value) || 0;
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+        costA.textContent = '-';
+        costB.textContent = '-';
+        rec.textContent = '-';
+        rec.style.color = 'var(--text-secondary)';
+    }
 
-        if (qA <= 0 || qB <= 0) return;
+    function calculate() {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+
+        const pA = parseFloat(priceA.value);
+        const qA = parseFloat(qtyA.value);
+        const pB = parseFloat(priceB.value);
+        const qB = parseFloat(qtyB.value);
+
+        if (isNaN(pA) || pA < 0 || isNaN(pB) || pB < 0) {
+            showError('Please enter valid non-negative prices for both packages.');
+            return;
+        }
+        if (isNaN(qA) || qA <= 0 || isNaN(qB) || qB <= 0) {
+            showError('Quantity / Weight must be greater than 0 for both packages.');
+            return;
+        }
 
         const uA = pA / qA;
         const uB = pB / qB;
@@ -39,5 +64,16 @@ export function init() {
     }
 
     [priceA, qtyA, priceB, qtyB].forEach(el => el.addEventListener('input', calculate));
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            priceA.value = '10';
+            qtyA.value = '2';
+            priceB.value = '18';
+            qtyB.value = '4';
+            calculate();
+        });
+    }
+
     calculate();
 }

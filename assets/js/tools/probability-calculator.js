@@ -30,6 +30,13 @@ export function init() {
         calculate();
     });
 
+    function clearResults() {
+        resDec.textContent = '-';
+        resPct.textContent = '-';
+        resOdds.textContent = '-';
+        breakdownEl.innerHTML = '';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
@@ -45,11 +52,13 @@ export function init() {
             if (isNaN(fav) || isNaN(tot) || fav < 0 || tot <= 0) {
                 errBox.textContent = 'Favorable outcomes must be ≥ 0 and Total outcomes must be > 0.';
                 errBox.style.display = 'block';
+                clearResults();
                 return;
             }
             if (fav > tot) {
                 errBox.textContent = 'Favorable outcomes cannot exceed total possible outcomes.';
                 errBox.style.display = 'block';
+                clearResults();
                 return;
             }
 
@@ -64,6 +73,7 @@ export function init() {
             if (isNaN(pA) || pA < 0 || pA > 1 || isNaN(pB) || pB < 0 || pB > 1) {
                 errBox.textContent = 'Probabilities must be numbers between 0 and 1.';
                 errBox.style.display = 'block';
+                clearResults();
                 return;
             }
 
@@ -84,11 +94,13 @@ export function init() {
             if (isNaN(sP) || sP < 0 || sP > 1) {
                 errBox.textContent = 'Trial probability must be between 0 and 1.';
                 errBox.style.display = 'block';
+                clearResults();
                 return;
             }
             if (isNaN(n) || n < 1) {
                 errBox.textContent = 'Number of trials must be at least 1.';
                 errBox.style.display = 'block';
+                clearResults();
                 return;
             }
 

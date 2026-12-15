@@ -15,23 +15,46 @@ export function init() {
 
     if (!inputArea || !calcBtn) return;
 
+    function clearResults() {
+        meanEl.textContent = '-';
+        medianEl.textContent = '-';
+        modeEl.textContent = '-';
+        countEl.textContent = '-';
+        sumEl.textContent = '-';
+        minEl.textContent = '-';
+        maxEl.textContent = '-';
+        rangeEl.textContent = '-';
+        sortedEl.textContent = '-';
+    }
+
     function parseNumbers(raw) {
-        return raw
-            .replace(/[,;]/g, ' ')
-            .trim()
-            .split(/\s+/)
-            .map(s => parseFloat(s))
-            .filter(n => !isNaN(n));
+        const cleaned = raw.replace(/[,;]/g, ' ').trim();
+        if (!cleaned) return { nums: [], invalid: false };
+        const tokens = cleaned.split(/\s+/);
+        const nums = [];
+        for (const t of tokens) {
+            const n = Number(t);
+            if (!Number.isFinite(n)) return { nums: [], invalid: true };
+            nums.push(n);
+        }
+        return { nums, invalid: false };
     }
 
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
 
-        const nums = parseNumbers(inputArea.value);
+        const { nums, invalid } = parseNumbers(inputArea.value);
+        if (invalid) {
+            errBox.textContent = 'Please enter only valid numeric values separated by commas or spaces.';
+            errBox.style.display = 'block';
+            clearResults();
+            return;
+        }
         if (nums.length === 0) {
             errBox.textContent = 'Please enter at least one valid number.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

@@ -14,23 +14,45 @@ export function init() {
 
     if (!inputArea || !calcBtn) return;
 
+    function clearResults() {
+        sValEl.textContent = '-';
+        sVarEl.textContent = 'Variance (s²): -';
+        pValEl.textContent = '-';
+        pVarEl.textContent = 'Variance (σ²): -';
+        countEl.textContent = '-';
+        meanEl.textContent = '-';
+        ssEl.textContent = '-';
+        seEl.textContent = '-';
+    }
+
     function parseNumbers(raw) {
-        return raw
-            .replace(/[,;]/g, ' ')
-            .trim()
-            .split(/\s+/)
-            .map(s => parseFloat(s))
-            .filter(n => !isNaN(n));
+        const cleaned = raw.replace(/[,;]/g, ' ').trim();
+        if (!cleaned) return { nums: [], invalid: false };
+        const tokens = cleaned.split(/\s+/);
+        const nums = [];
+        for (const t of tokens) {
+            const n = Number(t);
+            if (!Number.isFinite(n)) return { nums: [], invalid: true };
+            nums.push(n);
+        }
+        return { nums, invalid: false };
     }
 
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
 
-        const nums = parseNumbers(inputArea.value);
+        const { nums, invalid } = parseNumbers(inputArea.value);
+        if (invalid) {
+            errBox.textContent = 'Please enter only valid numeric values separated by commas or spaces.';
+            errBox.style.display = 'block';
+            clearResults();
+            return;
+        }
         if (nums.length < 2) {
             errBox.textContent = 'Please enter at least 2 numbers to compute standard deviation.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

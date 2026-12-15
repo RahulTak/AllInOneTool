@@ -10,18 +10,27 @@ export function init() {
 
     if (!num1Input || !calcBtn) return;
 
+    function clearResults() {
+        resGcd.textContent = '-';
+        resLcm.textContent = '-';
+        stepsDiv.innerHTML = '';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
 
-        const aRaw = parseInt(num1Input.value, 10);
-        const bRaw = parseInt(num2Input.value, 10);
-
-        if (isNaN(aRaw) || isNaN(bRaw)) {
-            errBox.textContent = 'Please enter two valid integer values.';
+        const v1 = num1Input.value.trim();
+        const v2 = num2Input.value.trim();
+        if (!/^-?\d+$/.test(v1) || !/^-?\d+$/.test(v2)) {
+            errBox.textContent = 'Please enter two valid whole integer values.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
+
+        const aRaw = parseInt(v1, 10);
+        const bRaw = parseInt(v2, 10);
 
         let a = Math.abs(aRaw);
         let b = Math.abs(bRaw);
@@ -29,6 +38,7 @@ export function init() {
         if (a === 0 && b === 0) {
             errBox.textContent = 'Both numbers cannot be zero.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 
