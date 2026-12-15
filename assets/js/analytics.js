@@ -1,10 +1,13 @@
 const GA4_MEASUREMENT_ID = 'G-350HNGXEYC';
+const ALLOWED_PRODUCTION_HOSTS = new Set(['utilnexpro.com', 'www.utilnexpro.com']);
 
 /**
- * Initializes Google Analytics 4 once per page load without custom input tracking.
+ * Initializes Google Analytics 4 once per page load on production hostnames only.
  */
 export function initAnalytics() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const hostname = (window.location && window.location.hostname || '').toLowerCase();
+    if (!ALLOWED_PRODUCTION_HOSTS.has(hostname)) return;
     if (window.__utilnexGa4Initialized) return;
     window.__utilnexGa4Initialized = true;
 
