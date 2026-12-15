@@ -85,20 +85,36 @@ export function init() {
     });
 
     async function process(file) {
-        const arrayBuffer = await file.arrayBuffer();
-        const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
-        pdfDoc = await loadingTask.promise;
-        totalPages = pdfDoc.numPages;
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            alert('Please select a valid PDF file.');
+            reset.click();
+            return;
+        }
 
-        pageCountText.textContent = totalPages;
-        dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            pdfDoc = await loadingTask.promise;
+            totalPages = pdfDoc.numPages;
 
-        activePage = 1;
-        zoomScale = 1.0;
+            pageCountText.textContent = totalPages;
+            dropzone.style.display = 'none';
+            workspace.style.display = 'flex';
 
-        await renderSidebarThumbs();
-        renderActivePage();
+            activePage = 1;
+            zoomScale = 1.0;
+
+            await renderSidebarThumbs();
+            await renderActivePage();
+        } catch (err) {
+            console.error('Failed to load PDF:', err);
+            const isPassword = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2);
+            alert(isPassword
+                ? 'This PDF is password-protected. Please unlock it first.'
+                : 'Invalid or corrupted PDF file. Please upload a valid PDF.');
+            reset.click();
+        }
     }
 
     async function renderSidebarThumbs() {

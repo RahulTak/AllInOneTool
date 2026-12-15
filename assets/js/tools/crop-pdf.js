@@ -73,23 +73,42 @@ export function init() {
     }
 
     async function process(file) {
-        pdfBytes = await file.arrayBuffer();
-        
-        const loadingTask = pdfjsLib.getDocument({ data: pdfBytes });
-        const pdf = await loadingTask.promise;
-        
-        const page = await pdf.getPage(1);
-        const viewport = page.getViewport({ scale: 0.6 });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        const ctx = canvas.getContext('2d');
-        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            alert('Please select a valid PDF file.');
+            input.value = '';
+            return;
+        }
 
-        naturalWidth = viewport.width;
-        naturalHeight = viewport.height;
+        try {
+            pdfBytes = await file.arrayBuffer();
 
-        dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
+            const loadingTask = pdfjsLib.getDocument({ data: pdfBytes });
+            const pdf = await loadingTask.promise;
+
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 0.6 });
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            naturalWidth = viewport.width;
+            naturalHeight = viewport.height;
+
+            dropzone.style.display = 'none';
+            workspace.style.display = 'flex';
+        } catch (err) {
+            console.error('Failed to load PDF:', err);
+            const isPassword = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2);
+            alert(isPassword
+                ? 'This PDF is password-protected. Please unlock it first.'
+                : 'Invalid or corrupted PDF file. Please upload a valid PDF.');
+            input.value = '';
+            pdfBytes = null;
+            workspace.style.display = 'none';
+            dropzone.style.display = 'flex';
+        }
     }
 
     action.addEventListener('click', async () => {

@@ -41,9 +41,15 @@ export function init() {
     levelSelect.addEventListener('change', compress);
 
     async function process(file) {
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            alert('Please select a valid PDF file.');
+            input.value = '';
+            return;
+        }
         pdfBytes = await file.arrayBuffer();
+        compressedBytes = null;
         dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
         await compress();
     }
 
@@ -110,9 +116,19 @@ export function init() {
             }
         } catch (err) {
             console.error(err);
-            alert('Failed to compress PDF: ' + err.message);
+            const isPassword = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2 || (err.message && err.message.toLowerCase().includes('password')));
+            alert(isPassword
+                ? 'This PDF is password-protected. Please unlock it first before compressing.'
+                : 'Failed to compress PDF: ' + (err.message || 'Invalid or corrupted PDF file.'));
             loader.style.display = 'none';
-            workspace.style.display = 'flex';
+            if (!compressedBytes) {
+                input.value = '';
+                pdfBytes = null;
+                workspace.style.display = 'none';
+                dropzone.style.display = 'flex';
+            } else {
+                workspace.style.display = 'flex';
+            }
         }
     }
 

@@ -40,11 +40,46 @@ export function init() {
     });
 
     async function process(file) {
-        pdfBytes = await file.arrayBuffer();
-        msgBox.style.display = 'none';
-        dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
-        passInput.focus();
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            alert('Please select a valid PDF file.');
+            input.value = '';
+            return;
+        }
+
+        try {
+            const bytes = await file.arrayBuffer();
+            let isProtected = false;
+            try {
+                const checkTask = pdfjsLib.getDocument({ data: bytes.slice(0) });
+                await checkTask.promise;
+                isProtected = false;
+            } catch (checkErr) {
+                if (checkErr && (checkErr.name === 'PasswordException' || checkErr.code === 1 || checkErr.code === 2)) {
+                    isProtected = true;
+                } else {
+                    throw checkErr;
+                }
+            }
+
+            pdfBytes = bytes;
+            msgBox.style.display = 'none';
+            dropzone.style.display = 'none';
+            workspace.style.display = 'flex';
+
+            if (!isProtected) {
+                showStatus('This PDF is already unprotected and does not require a password.', false);
+            } else {
+                passInput.focus();
+            }
+        } catch (err) {
+            console.error('Failed to load PDF:', err);
+            alert('Invalid or corrupted PDF file. Please upload a valid PDF.');
+            input.value = '';
+            pdfBytes = null;
+            workspace.style.display = 'none';
+            dropzone.style.display = 'flex';
+        }
     }
 
     function showStatus(text, isError) {
@@ -85,6 +120,8 @@ export function init() {
             } catch (checkErr) {
                 if (checkErr.name === 'PasswordException' || checkErr.code === 1 || checkErr.code === 2) {
                     isProtected = true;
+                } else {
+                    throw checkErr;
                 }
             }
 

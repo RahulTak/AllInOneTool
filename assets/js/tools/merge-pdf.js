@@ -34,8 +34,14 @@ export function init() {
     });
 
     async function process(files) {
+        const errors = [];
+
         for (const file of files) {
-            if (!file.name.toLowerCase().endsWith('.pdf')) continue;
+            const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+            if (!isPdf) {
+                errors.push(`"${file.name}" is not a valid PDF file.`);
+                continue;
+            }
             try {
                 const arrayBuffer = await file.arrayBuffer();
                 const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
@@ -55,14 +61,28 @@ export function init() {
 
                 pdfFiles.push({ file, totalPages, sizeStr, thumbUrl });
             } catch (err) {
-                console.error('Failed to parse file: ', file.name, err);
+                console.error('Failed to parse file:', file.name, err);
+                const isPassword = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2 || (err.message && err.message.toLowerCase().includes('password')));
+                if (isPassword) {
+                    errors.push(`"${file.name}" is password-protected. Please unlock it before merging.`);
+                } else {
+                    errors.push(`"${file.name}" is corrupted or unreadable.`);
+                }
             }
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join('\n'));
         }
 
         if (pdfFiles.length > 0) {
             dropzone.style.display = 'none';
             workspace.style.display = 'flex';
             renderList();
+        } else {
+            input.value = '';
+            workspace.style.display = 'none';
+            dropzone.style.display = 'flex';
         }
     }
 

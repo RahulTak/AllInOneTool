@@ -116,8 +116,14 @@ export function init() {
                 const bytes = await subDoc.save();
                 downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'extracted_pages.pdf');
             } else {
-                const ranges = rangeVal.value.split(',');
+                const rawRanges = rangeVal.value.trim();
+                if (!rawRanges) {
+                    alert('Please enter page ranges (e.g. 1-3, 4-6).');
+                    return;
+                }
+                const ranges = rawRanges.split(',');
                 const zip = new JSZip();
+                let addedCount = 0;
                 for (let r of ranges) {
                     const indices = parseIndices(r.trim());
                     if (indices.length > 0) {
@@ -126,7 +132,12 @@ export function init() {
                         pages.forEach(p => subDoc.addPage(p));
                         const bytes = await subDoc.save();
                         zip.file('split_' + r.trim() + '.pdf', bytes);
+                        addedCount++;
                     }
+                }
+                if (addedCount === 0) {
+                    alert('Invalid page ranges specified. Please enter valid page numbers between 1 and ' + totalPages + '.');
+                    return;
                 }
                 const content = await zip.generateAsync({ type: 'blob' });
                 downloadBlob(content, 'split_ranges.zip');
