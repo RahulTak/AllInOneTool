@@ -5,24 +5,52 @@ export function init() {
     const key = document.getElementById('vig-key');
     const clearBtn = document.getElementById('vig-clear');
     const copyBtn = document.getElementById('vig-copy');
+    const errBox = document.getElementById('vig-error');
 
     if (!input) return;
 
-    function runCipher() {
-        const text = input.value;
-        const kStr = key.value.toLowerCase().replace(/[^a-z]/g, '');
-        const op = mode.value;
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+    }
 
-        if (!kStr || !text) {
-            output.value = text;
+    function clearError() {
+        if (errBox) {
+            errBox.textContent = '';
+            errBox.style.display = 'none';
+        }
+    }
+
+    function runCipher() {
+        clearError();
+        const text = input.value;
+        const rawKey = key.value.trim();
+
+        if (!rawKey) {
+            output.value = '';
+            showError('Secret key cannot be empty. Enter alphabetic letters (A–Z).');
+            return;
+        }
+        if (/[^a-zA-Z]/.test(rawKey)) {
+            output.value = '';
+            showError('Invalid secret key: use alphabetic letters (A–Z) only.');
             return;
         }
 
+        if (!text) {
+            output.value = '';
+            return;
+        }
+
+        const kStr = rawKey.toLowerCase();
+        const op = mode.value;
         let result = '';
         let keyIdx = 0;
 
         for (let i = 0; i < text.length; i++) {
-            let code = text.charCodeAt(i);
+            const code = text.charCodeAt(i);
             let shift = kStr.charCodeAt(keyIdx % kStr.length) - 97;
 
             if (op === 'decode') shift = (26 - shift) % 26;
@@ -45,11 +73,13 @@ export function init() {
     mode.addEventListener('change', runCipher);
 
     clearBtn.addEventListener('click', () => {
+        clearError();
         input.value = '';
         output.value = '';
     });
 
     copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(output.value).then(() => alert('Copied Vigenere result!'));
+        if (!output.value) return;
+        navigator.clipboard.writeText(output.value).then(() => alert('Copied Vigenere result!')).catch(() => {});
     });
 }

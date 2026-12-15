@@ -11,8 +11,40 @@ export function init() {
     const regenBtn = document.getElementById('pwd-btn-regenerate');
     const strengthLabel = document.getElementById('pwd-strength-label');
     const entropyVal = document.getElementById('pwd-entropy-val');
+    const errBox = document.getElementById('pwd-error');
 
     if (!lengthRange) return;
+
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+    }
+
+    function clearError() {
+        if (errBox) {
+            errBox.textContent = '';
+            errBox.style.display = 'none';
+        }
+    }
+
+    // Unbiased CSPRNG integer in [0, max) using rejection sampling
+    function secureRandomInt(max) {
+        const cryptoObj = window.crypto;
+        if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
+            throw new Error('Cryptographically secure randomness (crypto.getRandomValues) is unavailable in this browser.');
+        }
+        const range = 0x100000000;
+        const limit = range - (range % max);
+        const buf = new Uint32Array(1);
+        let val;
+        do {
+            cryptoObj.getRandomValues(buf);
+            val = buf[0];
+        } while (val >= limit);
+        return val % max;
+    }
 
     lengthRange.addEventListener('input', () => {
         lengthVal.textContent = lengthRange.value;
@@ -26,6 +58,7 @@ export function init() {
     regenBtn.addEventListener('click', generate);
 
     function generate() {
+        clearError();
         let pool = '';
         if (upperCheck.checked) pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         if (lowerCheck.checked) pool += 'abcdefghijklmnopqrstuvwxyz';
@@ -40,18 +73,26 @@ export function init() {
             outputInput.value = '';
             strengthLabel.textContent = '-';
             entropyVal.textContent = '0 bits';
+            showError('Select at least one character set to generate a password.');
             return;
         }
 
-        const len = parseInt(lengthRange.value) || 12;
+        const len = Math.min(64, Math.max(6, parseInt(lengthRange.value, 10) || 12));
         let password = '';
-        for (let i = 0; i < len; i++) {
-            password += pool.charAt(Math.floor(Math.random() * pool.length));
+        try {
+            for (let i = 0; i < len; i++) {
+                password += pool.charAt(secureRandomInt(pool.length));
+            }
+        } catch (err) {
+            outputInput.value = '';
+            strengthLabel.textContent = '-';
+            entropyVal.textContent = '0 bits';
+            showError(err.message);
+            return;
         }
 
         outputInput.value = password;
 
-        // Entropy and strength checks
         const poolSize = pool.length;
         const entropy = Math.round(len * Math.log2(poolSize));
         entropyVal.textContent = entropy + ' bits';
@@ -69,7 +110,7 @@ export function init() {
 
     copyBtn.addEventListener('click', () => {
         if (!outputInput.value) return;
-        navigator.clipboard.writeText(outputInput.value).then(() => alert('Password Copied!'));
+        navigator.clipboard.writeText(outputInput.value).then(() => alert('Password Copied!')).catch(() => {});
     });
 
     generate();
