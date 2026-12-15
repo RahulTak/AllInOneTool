@@ -11,31 +11,46 @@ export function init() {
 
     let urls = [];
 
+    function isValidHttpUrl(str) {
+        if (!str || /\s/.test(str)) return false;
+        try {
+            const parsed = new URL(str);
+            return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch {
+            return false;
+        }
+    }
+
     function render() {
         warning.style.display = 'none';
         warning.textContent = '';
 
+        const invalidUrls = [];
         let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
         xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
         urls.forEach(u => {
             const loc = u.loc.trim();
-            if (loc) {
-                if (!loc.startsWith('http://') && !loc.startsWith('https://')) {
-                    warning.textContent = '⚠️ All URLs must start with http:// or https://';
-                    warning.style.display = 'block';
-                }
-                xml += '  <url>\n';
-                xml += '    <loc>' + escapeXml(loc) + '</loc>\n';
-                if (u.lastmod) xml += '    <lastmod>' + u.lastmod + '</lastmod>\n';
-                if (u.changefreq) xml += '    <changefreq>' + u.changefreq + '</changefreq>\n';
-                if (u.priority) xml += '    <priority>' + u.priority + '</priority>\n';
-                xml += '  </url>\n';
+            if (!loc) return;
+            if (!isValidHttpUrl(loc)) {
+                invalidUrls.push(loc);
+                return;
             }
+            xml += '  <url>\n';
+            xml += '    <loc>' + escapeXml(loc) + '</loc>\n';
+            if (u.lastmod) xml += '    <lastmod>' + escapeXml(u.lastmod) + '</lastmod>\n';
+            if (u.changefreq) xml += '    <changefreq>' + escapeXml(u.changefreq) + '</changefreq>\n';
+            if (u.priority) xml += '    <priority>' + escapeXml(u.priority) + '</priority>\n';
+            xml += '  </url>\n';
         });
 
         xml += '</urlset>';
         output.value = xml;
+
+        if (invalidUrls.length > 0) {
+            warning.textContent = '⚠️ Excluded invalid URL(s) — must be valid http:// or https:// URLs: ' + invalidUrls.join(', ');
+            warning.style.display = 'block';
+        }
     }
 
     function escapeXml(unsafe) {

@@ -14,6 +14,16 @@ export function init() {
 
     if (!analyzeBtn) return;
 
+    let errBox = document.getElementById('link-error');
+    if (!errBox && resultsPanel && resultsPanel.parentNode) {
+        errBox = document.createElement('div');
+        errBox.id = 'link-error';
+        errBox.className = 'status-msg error';
+        errBox.style.display = 'none';
+        errBox.style.marginTop = '1rem';
+        resultsPanel.parentNode.insertBefore(errBox, resultsPanel);
+    }
+
     let parsedLinks = [];
 
     fileInput.addEventListener('change', (e) => {
@@ -27,8 +37,23 @@ export function init() {
     });
 
     analyzeBtn.addEventListener('click', () => {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+
         const html = htmlInput.value;
-        if (!html.trim()) return;
+        if (!html.trim()) {
+            if (errBox) {
+                errBox.textContent = 'Please paste HTML content or upload an HTML file to analyze links.';
+                errBox.style.display = 'block';
+            }
+            parsedLinks = [];
+            statsContainer.innerHTML = '';
+            tableBody.innerHTML = '';
+            resultsPanel.style.display = 'none';
+            return;
+        }
 
         const baseVal = baseUrlInput.value.trim().toLowerCase();
         let baseHost = '';
@@ -46,7 +71,9 @@ export function init() {
         anchors.forEach(a => {
             const href = a.getAttribute('href') || '';
             const anchorText = a.textContent.trim() || '(No Anchor Text)';
-            
+            const relAttr = (a.getAttribute('rel') || '').trim().toLowerCase();
+            const relLabel = relAttr || 'follow';
+
             let type = 'Internal';
             if (href.startsWith('mailto:')) {
                 type = 'Email';
@@ -63,7 +90,7 @@ export function init() {
                 }
             }
 
-            const key = href + '|||' + anchorText + '|||' + type;
+            const key = href + '|||' + anchorText + '|||' + type + '|||' + relLabel;
             counts[key] = (counts[key] || 0) + 1;
         });
 
@@ -73,6 +100,7 @@ export function init() {
                 url: parts[0],
                 anchor: parts[1],
                 type: parts[2],
+                rel: parts[3],
                 count: counts[key]
             };
         });
@@ -116,14 +144,21 @@ export function init() {
             </div>
         `;
 
-        tableBody.innerHTML = filtered.map(l => `
+        tableBody.innerHTML = filtered.map(l => {
+            const isNofollow = /\bnofollow\b/i.test(l.rel);
+            const relStyle = isNofollow
+                ? 'background:rgba(245,158,11,0.15); color:#b45309;'
+                : 'background:rgba(128,128,128,0.1); color:var(--text-secondary);';
+            return `
             <tr style="border-bottom:1px solid var(--border-color);">
                 <td style="padding:0.5rem; font-family:var(--font-mono); word-break:break-all;">${escapeHtml(l.url)}</td>
                 <td style="padding:0.5rem;">${escapeHtml(l.anchor)}</td>
                 <td style="padding:0.5rem;"><span style="padding:0.2rem 0.4rem; font-size:0.75rem; border-radius:var(--radius-sm); background:${getBadgeColor(l.type)}">${l.type}</span></td>
+                <td style="padding:0.5rem;"><span style="padding:0.2rem 0.4rem; font-size:0.75rem; border-radius:var(--radius-sm); ${relStyle}">${escapeHtml(l.rel)}</span></td>
                 <td style="padding:0.5rem; font-weight:700;">${l.count}</td>
             </tr>
-        `).join('');
+        `;
+        }).join('');
 
         resultsPanel.style.display = 'block';
     }
@@ -155,17 +190,23 @@ export function init() {
         searchInput.value = '';
         resultsPanel.style.display = 'none';
         parsedLinks = [];
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
     });
 
     copyBtn.addEventListener('click', () => {
+        if (parsedLinks.length === 0) return;
         const urls = parsedLinks.map(l => l.url).join('\n');
-        navigator.clipboard.writeText(urls).then(() => alert('Copied all URLs to clipboard!'));
+        navigator.clipboard.writeText(urls).then(() => alert('Copied all URLs to clipboard!')).catch(() => alert('Failed to copy to clipboard.'));
     });
 
     downloadBtn.addEventListener('click', () => {
-        let csv = 'URL,Anchor Text,Link Type,Occurrences\n';
+        if (parsedLinks.length === 0) return;
+        let csv = 'URL,Anchor Text,Link Type,Rel,Occurrences\n';
         parsedLinks.forEach(l => {
-            csv += '"' + l.url.replace(/"/g, '""') + '","' + l.anchor.replace(/"/g, '""') + '","' + l.type + '",' + l.count + '\n';
+            csv += '"' + l.url.replace(/"/g, '""') + '","' + l.anchor.replace(/"/g, '""') + '","' + l.type + '","' + l.rel.replace(/"/g, '""') + '",' + l.count + '\n';
         });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);

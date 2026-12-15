@@ -133,9 +133,14 @@
             </div>
 
             <div style="margin-bottom:1.5rem;">
-                <h4>Build Redirect Hop Chain</h4>
+                <h4>Build Redirect Hop Chain (Manual Simulator)</h4>
+                <div id="red-error" class="status-msg error" style="display:none; margin-top:0.75rem; margin-bottom:0.75rem;"></div>
                 <div id="red-chain-container" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.75rem; margin-bottom:1rem;"></div>
-                <button class="btn btn-secondary" id="red-add-hop" type="button">+ Add Next Hop</button>
+                <div class="action-row">
+                    <button class="btn btn-secondary" id="red-add-hop" type="button">+ Add Next Hop</button>
+                    <button class="btn btn-secondary" id="red-clear" type="button">Clear</button>
+                    <button class="btn btn-secondary" id="red-reset" type="button">Reset Example</button>
+                </div>
             </div>
 
             <div id="red-analysis" style="display:none; background:var(--bg-primary); padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm);">

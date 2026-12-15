@@ -1,6 +1,9 @@
 export function init() {
     const container = document.getElementById('red-chain-container');
     const addHopBtn = document.getElementById('red-add-hop');
+    const clearBtn = document.getElementById('red-clear');
+    const resetBtn = document.getElementById('red-reset');
+    const errBox = document.getElementById('red-error');
     const analysis = document.getElementById('red-analysis');
     const flow = document.getElementById('red-visual-flow');
     const checklists = document.getElementById('red-checklists');
@@ -9,10 +12,41 @@ export function init() {
 
     let hops = [];
 
+    function isValidHttpUrl(str) {
+        if (!str || /\s/.test(str)) return false;
+        try {
+            const parsed = new URL(str);
+            return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch {
+            return false;
+        }
+    }
+
     function render() {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+
         if (hops.length === 0) {
             analysis.style.display = 'none';
+            flow.innerHTML = '';
+            checklists.innerHTML = '';
             return;
+        }
+
+        for (let i = 0; i < hops.length; i++) {
+            const u = hops[i].url.trim();
+            if (!isValidHttpUrl(u)) {
+                if (errBox) {
+                    errBox.textContent = `⚠️ Hop #${i + 1} has an empty or invalid URL. Please enter a valid http:// or https:// URL.`;
+                    errBox.style.display = 'block';
+                }
+                analysis.style.display = 'none';
+                flow.innerHTML = '';
+                checklists.innerHTML = '';
+                return;
+            }
         }
 
         analysis.style.display = 'block';
@@ -127,6 +161,25 @@ export function init() {
     }
 
     addHopBtn.addEventListener('click', () => addHopRow());
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            container.innerHTML = '';
+            hops = [];
+            render();
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            container.innerHTML = '';
+            hops = [];
+            addHopRow('http://example.com/', '301');
+            addHopRow('https://example.com/', '302');
+            addHopRow('https://example.com/landing', '200');
+            render();
+        });
+    }
 
     addHopRow('http://example.com/', '301');
     addHopRow('https://example.com/', '302');

@@ -12,14 +12,41 @@ export function init() {
 
     if (!analyzeBtn) return;
 
+    let errBox = document.getElementById('kd-error');
+    if (!errBox && resultsPanel && resultsPanel.parentNode) {
+        errBox = document.createElement('div');
+        errBox.id = 'kd-error';
+        errBox.className = 'status-msg error';
+        errBox.style.display = 'none';
+        errBox.style.marginTop = '1rem';
+        resultsPanel.parentNode.insertBefore(errBox, resultsPanel);
+    }
+
     let analyzedData = [];
     let sortDir = { keyword: 1, count: -1, density: -1 };
 
     analyzeBtn.addEventListener('click', () => {
-        const text = textInput.value;
-        if (!text) return;
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
 
-        const words = text.toLowerCase().match(/\b\w+\b/g) || [];
+        const text = textInput.value;
+        if (!text.trim()) {
+            if (errBox) {
+                errBox.textContent = 'Please enter some text to analyze keyword density.';
+                errBox.style.display = 'block';
+            }
+            analyzedData = [];
+            tableBody.innerHTML = '';
+            totWords.textContent = '0';
+            totChars.textContent = '0';
+            uniqWords.textContent = '0';
+            resultsPanel.style.display = 'none';
+            return;
+        }
+
+        const words = text.toLowerCase().match(/[\p{L}\p{M}\p{N}_]+/gu) || [];
         const ignore = ignoreStop.checked;
 
         const counts = {};

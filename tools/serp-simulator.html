@@ -143,7 +143,13 @@
                     </div>
                 </div>
 
-                <div style="background:#ffffff; color:#1a0dab; font-family:arial,sans-serif; padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-top:1.5rem;" id="serp-preview-box">
+                <div class="action-row" style="margin-top:1rem;">
+                    <button type="button" class="btn btn-primary" id="serp-mode-desktop">Desktop Preview</button>
+                    <button type="button" class="btn btn-secondary" id="serp-mode-mobile">Mobile Preview</button>
+                    <button type="button" class="btn btn-secondary" id="serp-reset">Reset</button>
+                </div>
+
+                <div style="background:#ffffff; color:#1a0dab; font-family:arial,sans-serif; padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-top:1.5rem; max-width:100%;" id="serp-preview-box">
                     <span style="font-size:14px; color:#4d5156; display:block;" id="preview-url">https://example.com/tools</span>
                     <h3 style="font-size:20px; font-weight:normal; margin: 4px 0; color:#1a0dab; text-decoration:none; cursor:pointer;" id="preview-title">My Website Home</h3>
                     <p style="font-size:14px; color:#4d5156; line-height:1.5; margin:0;" id="preview-desc">Use our free web utilities...</p>

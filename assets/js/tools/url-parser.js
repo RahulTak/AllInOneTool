@@ -7,13 +7,22 @@ export function init() {
 
     if (!input) return;
 
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function renderField(label, value) {
         if (!value) return '';
         return `
             <div style="display:grid; grid-template-columns:1.5fr 4fr auto; gap:1rem; padding:0.5rem; border-bottom:1px solid var(--border-color); font-size:0.9rem; align-items:center;">
-                <strong style="color:var(--text-secondary); text-transform:capitalize;">${label}</strong>
-                <span style="font-family:var(--font-mono); word-break:break-all;">${value}</span>
-                <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('${value.replace(/'/g, "\\'")}') && alert('Copied!')" style="padding:0.25rem 0.5rem; font-size:0.75rem;">Copy</button>
+                <strong style="color:var(--text-secondary); text-transform:capitalize;">${escapeHtml(label)}</strong>
+                <span style="font-family:var(--font-mono); word-break:break-all;">${escapeHtml(value)}</span>
+                <button type="button" class="btn btn-secondary btn-sm url-copy-field" data-val="${escapeHtml(value)}" style="padding:0.25rem 0.5rem; font-size:0.75rem;">Copy</button>
             </div>
         `;
     }
@@ -23,15 +32,41 @@ export function init() {
         if (!val) {
             results.style.display = 'none';
             errorMsg.style.display = 'none';
+            container.innerHTML = '';
             return;
         }
 
-        if (!/^[a-zA-Z]+:\/\//.test(val)) {
+        if (/\s/.test(val)) {
+            errorMsg.textContent = '❌ Malformed URL. URLs cannot contain spaces.';
+            errorMsg.style.display = 'block';
+            results.style.display = 'none';
+            container.innerHTML = '';
+            return;
+        }
+
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(val)) {
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {
+                errorMsg.textContent = '❌ Unsupported protocol. Please use http:// or https://.';
+                errorMsg.style.display = 'block';
+                results.style.display = 'none';
+                container.innerHTML = '';
+                return;
+            }
+            if (!val.includes('.') && !val.startsWith('localhost')) {
+                errorMsg.textContent = '❌ Malformed URL. Please enter a valid domain or full URL.';
+                errorMsg.style.display = 'block';
+                results.style.display = 'none';
+                container.innerHTML = '';
+                return;
+            }
             val = 'http://' + val;
         }
 
         try {
             const parsed = new URL(val);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:' && parsed.protocol !== 'ftp:') {
+                throw new Error('Unsupported protocol');
+            }
             errorMsg.style.display = 'none';
 
             const hostname = parsed.hostname;
@@ -75,11 +110,23 @@ export function init() {
             html += renderField('Fragment / Hash', parsed.hash);
 
             container.innerHTML = html;
+            container.querySelectorAll('.url-copy-field').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const copyVal = btn.getAttribute('data-val') || '';
+                    if (!copyVal) return;
+                    navigator.clipboard.writeText(copyVal).then(() => {
+                        alert('Copied!');
+                    }).catch(() => {
+                        alert('Failed to copy to clipboard.');
+                    });
+                });
+            });
             results.style.display = 'block';
         } catch (e) {
             errorMsg.textContent = '❌ Malformed URL. Please check syntax (e.g. protocol, host).';
             errorMsg.style.display = 'block';
             results.style.display = 'none';
+            container.innerHTML = '';
         }
     }
 
