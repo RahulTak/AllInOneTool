@@ -39,42 +39,79 @@ export function init() {
     });
 
     function process(file) {
+        if (file.type !== 'image/gif' && !/\.gif$/i.test(file.name)) {
+            alert('Please upload a valid GIF image (.gif).');
+            input.value = '';
+            return;
+        }
+
         dropzone.style.display = 'none';
         loader.style.display = 'flex';
         framesList = [];
         framesGrid.innerHTML = '';
 
         const reader = new FileReader();
+        reader.onerror = function() {
+            alert('Failed to read the GIF file.');
+            loader.style.display = 'none';
+            dropzone.style.display = 'flex';
+        };
         reader.onload = function(e) {
             try {
                 const arrayBuffer = e.target.result;
-                const gifReader = new gifuct.GifReader(new Uint8Array(arrayBuffer));
+                if (typeof GifReader === 'undefined') {
+                    throw new Error('GIF decoder library not loaded.');
+                }
+                const gifReader = new GifReader(new Uint8Array(arrayBuffer));
                 const numFrames = gifReader.numFrames();
+                if (!numFrames || numFrames <= 0) {
+                    throw new Error('No frames found in GIF.');
+                }
                 const width = gifReader.width;
                 const height = gifReader.height;
 
                 framesCount.textContent = numFrames;
 
-                // Temporary buffer to handle disposal modes between frames
-                const tempCanvas = document.createElement('canvas');
-                tempCanvas.width = width;
-                tempCanvas.height = height;
-                const tempCtx = tempCanvas.getContext('2d');
+                // Composite buffer for proper GIF disposal handling across frames
+                const compCanvas = document.createElement('canvas');
+                compCanvas.width = width;
+                compCanvas.height = height;
+                const compCtx = compCanvas.getContext('2d');
+
+                const patchCanvas = document.createElement('canvas');
+                patchCanvas.width = width;
+                patchCanvas.height = height;
+                const patchCtx = patchCanvas.getContext('2d');
+
+                let prevImageData = null;
 
                 for (let i = 0; i < numFrames; i++) {
                     const frameInfo = gifReader.frameInfo(i);
-                    const imgData = tempCtx.createImageData(width, height);
-                    
-                    // Decodes raw LZW pixels directly into RGBA bytes
+                    if (frameInfo.disposal === 3) {
+                        prevImageData = compCtx.getImageData(0, 0, width, height);
+                    }
+
+                    const imgData = patchCtx.createImageData(width, height);
                     gifReader.decodeAndBlitFrameRGBA(i, imgData.data);
-                    
+                    patchCtx.putImageData(imgData, 0, 0);
+
+                    // Composite decoded frame onto cumulative canvas
+                    compCtx.drawImage(patchCanvas, 0, 0);
+
                     const frameCanvas = document.createElement('canvas');
                     frameCanvas.width = width;
                     frameCanvas.height = height;
                     const frameCtx = frameCanvas.getContext('2d');
-                    frameCtx.putImageData(imgData, 0, 0);
+                    frameCtx.drawImage(compCanvas, 0, 0);
 
                     framesList.push(frameCanvas);
+
+                    // Handle disposal method for next frame
+                    if (frameInfo.disposal === 2) {
+                        compCtx.clearRect(frameInfo.x, frameInfo.y, frameInfo.width, frameInfo.height);
+                    } else if (frameInfo.disposal === 3 && prevImageData) {
+                        compCtx.putImageData(prevImageData, 0, 0);
+                    }
 
                     // Add to previews grid
                     const cell = document.createElement('div');
@@ -98,7 +135,7 @@ export function init() {
 
                     const dlLink = document.createElement('a');
                     dlLink.href = preview.src;
-                    dlLink.download = 'frame_' + (i+1) + '.png';
+                    dlLink.download = 'frame_' + (i + 1) + '.png';
                     dlLink.textContent = 'Save';
                     dlLink.style.fontSize = '0.7rem';
                     dlLink.style.color = 'var(--primary-color)';
@@ -113,9 +150,10 @@ export function init() {
                 loader.style.display = 'none';
                 workspace.style.display = 'flex';
             } catch (err) {
-                alert('Failed to parse animated GIF. File may be corrupt or standard format violated.');
+                alert('Failed to parse animated GIF. File may be corrupt or invalid.');
                 loader.style.display = 'none';
                 dropzone.style.display = 'flex';
+                input.value = '';
             }
         };
         reader.readAsArrayBuffer(file);

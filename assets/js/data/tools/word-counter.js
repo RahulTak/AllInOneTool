@@ -4,7 +4,7 @@ export const config = {
     "slug": "word-counter",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Word Counter – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Word Counter – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Word Counter to count words, characters, sentences, paragraphs, and reading times. Fast, accurate, and 100% client-side with zero serve...",
     "primaryKeyword": "word counter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Word Counter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

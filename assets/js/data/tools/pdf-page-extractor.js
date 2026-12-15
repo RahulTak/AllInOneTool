@@ -4,7 +4,7 @@ export const config = {
     "slug": "pdf-page-extractor",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Extract PDF Pages – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Extract PDF Pages – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Extract PDF Pages to isolate and extract specific page ranges from a pdf. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "extract pdf pages",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Extract PDF Pages completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

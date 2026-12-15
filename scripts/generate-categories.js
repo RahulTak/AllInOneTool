@@ -115,6 +115,8 @@ Object.values(CATEGORIES_SEO).forEach(cat => {
     <meta name="keywords" content="${cat.name.toLowerCase()}, free online ${cat.name.toLowerCase()}, ${cat.name.toLowerCase()} suite, client-side tools">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="${catUrl}">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">

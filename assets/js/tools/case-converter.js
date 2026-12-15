@@ -21,8 +21,12 @@ export function init() {
     });
 
     copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(output.textContent || '').then(() => {
+        const text = output.textContent || '';
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
             alert('Copied!');
+        }).catch(() => {
+            alert('Failed to copy to clipboard.');
         });
     });
 
@@ -31,12 +35,24 @@ export function init() {
         switch(format) {
             case 'upper': return str.toUpperCase();
             case 'lower': return str.toLowerCase();
-            case 'title': return str.replace(/\b\w/g, c => c.toUpperCase());
-            case 'sentence': return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-            case 'camel': return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase());
-            case 'snake': return str.toLowerCase().replace(/\s+/g, '_');
-            case 'kebab': return str.toLowerCase().replace(/\s+/g, '-');
-            case 'constant': return str.toUpperCase().replace(/\s+/g, '_');
+            case 'title':
+                return str.toLowerCase().replace(/(^|[\s_-]+)([^\s_-])/gu, (m, sep, ch) => sep + ch.toUpperCase());
+            case 'sentence':
+                return str.toLowerCase().replace(/(^\s*|([.!?]\s+|\n+))([^\s])/gu, (m, prefix, _p2, ch) => prefix + ch.toUpperCase());
+            case 'camel': {
+                const words = str.trim().split(/[\s_-]+/).filter(Boolean);
+                return words.map((w, i) => {
+                    const chars = Array.from(w.toLowerCase());
+                    if (chars.length === 0) return '';
+                    return i === 0 ? chars.join('') : chars[0].toUpperCase() + chars.slice(1).join('');
+                }).join('');
+            }
+            case 'snake':
+                return str.trim().toLowerCase().replace(/[\s_-]+/g, '_').replace(/^_+|_+$/g, '');
+            case 'kebab':
+                return str.trim().toLowerCase().replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
+            case 'constant':
+                return str.trim().toUpperCase().replace(/[\s_-]+/g, '_').replace(/^_+|_+$/g, '');
             default: return str;
         }
     }

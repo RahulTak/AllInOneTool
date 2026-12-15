@@ -1,14 +1,14 @@
 /**
- * Centralized SEO Configuration for AllInOneTool
+ * Centralized SEO Configuration for UtilnexPro
  * Configurable production domain and global SEO defaults.
  */
 
-const SITE_URL = 'https://allinonetool.com';
-const SITE_NAME = 'AllInOneTool';
-const DEFAULT_TITLE = 'AllInOneTool – 150+ Free Premium Client-Side Online Tools';
+const SITE_URL = 'https://utilnexpro.com';
+const SITE_NAME = 'UtilnexPro';
+const DEFAULT_TITLE = '170+ Free Online Tools – Image, PDF, Calculators & More | UtilnexPro';
 const DEFAULT_DESCRIPTION = 'Access 150+ free, fast, and secure client-side tools for PDF editing, image conversion, developer utilities, calculators, and text analysis.';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/og-banner.png`;
-const TWITTER_HANDLE = '@allinonetool';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/images/utilnexpro_full_brand_logo.jpg`;
+const TWITTER_HANDLE = '@utilnexpro';
 
 const CATEGORIES_SEO = {
     image: {
@@ -16,7 +16,7 @@ const CATEGORIES_SEO = {
         slug: 'image-tools',
         name: 'Image Tools',
         icon: '🖼️',
-        title: 'Free Online Image Tools – Compress, Resize & Convert Images | AllInOneTool',
+        title: 'Free Online Image Tools – Compress, Resize & Convert Images | UtilnexPro',
         description: 'Explore 30 free online image tools to compress JPG/PNG/WebP, resize dimensions, crop, rotate, convert formats, and create memes directly in your browser.',
         h1: 'Online Image Tools & Utilities',
         intro: 'Optimize, convert, transform, and edit image files with zero server uploads. All computations occur client-side inside your browser, ensuring your private photos never leave your device.',
@@ -44,7 +44,7 @@ const CATEGORIES_SEO = {
         slug: 'pdf-tools',
         name: 'PDF Tools',
         icon: '📄',
-        title: 'Free Online PDF Tools – Merge, Split, Convert & Secure PDFs | AllInOneTool',
+        title: 'Free Online PDF Tools – Merge, Split, Convert & Secure PDFs | UtilnexPro',
         description: 'Discover 20 free client-side PDF utilities to merge, split, compress, protect, unlock, rotate, and convert documents into Word, JPG, and Excel.',
         h1: 'Online PDF Tools & Document Editors',
         intro: 'Handle sensitive documents, contracts, and presentations securely. Our PDF tools run directly inside your browser tab using WebAssembly and PDF-Lib, safeguarding confidential paperwork from server exposure.',
@@ -72,7 +72,7 @@ const CATEGORIES_SEO = {
         slug: 'text-tools',
         name: 'Text Tools',
         icon: '✍️',
-        title: 'Free Online Text Tools – Word Counter, Diff, Case & Ciphers | AllInOneTool',
+        title: 'Free Online Text Tools – Word Counter, Diff, Case & Ciphers | UtilnexPro',
         description: 'Comprehensive suite of 24 online text utilities. Count words, inspect character frequencies, convert letter casing, compare diffs, and generate dummy text.',
         h1: 'Online Text Tools, Counters & Formatter Suite',
         intro: 'Inspect, sanitize, transform, and analyze textual content with precision. Whether you are copy editing, comparing code revisions, or obfuscating links, our text tools provide instant feedback.',
@@ -100,7 +100,7 @@ const CATEGORIES_SEO = {
         slug: 'calculators',
         name: 'Calculators',
         icon: '🧮',
-        title: 'Free Online Calculators – Finance, Math, Health & Date Tools | AllInOneTool',
+        title: 'Free Online Calculators – Finance, Math, Health & Date Tools | UtilnexPro',
         description: 'Calculate loan EMIs, compound interest, exact age, BMI, sales tax, GPA, fractions, and quadratic roots with 27 accurate interactive online calculators.',
         h1: 'Online Calculators for Finance, Math & Science',
         intro: 'Perform accurate numerical computations instantly. From estimating mortgage installments and compound investment growth to calculating body mass index, our calculators provide transparent formulas and result breakdowns.',
@@ -128,7 +128,7 @@ const CATEGORIES_SEO = {
         slug: 'converters',
         name: 'Converters',
         icon: '🔄',
-        title: 'Free Online Unit & Data Converters – Metric, Epoch, JSON & XML | AllInOneTool',
+        title: 'Free Online Unit & Data Converters – Metric, Epoch, JSON & XML | UtilnexPro',
         description: 'Convert units of length, weight, temperature, digital storage, pressure, and epoch timestamps, plus data converters for JSON, XML, and CSV.',
         h1: 'Online Unit Converters & Data Format Transformers',
         intro: 'Convert measurement units and structured datasets seamlessly. Whether converting imperial to metric distances, UNIX timestamps to calendar dates, or JSON objects into XML trees, get exact conversions with zero latency.',
@@ -156,7 +156,7 @@ const CATEGORIES_SEO = {
         slug: 'seo-tools',
         name: 'SEO Tools',
         icon: '📈',
-        title: 'Free Online SEO Tools – SERP Simulator, Meta Generator & Robots | AllInOneTool',
+        title: 'Free Online SEO Tools – SERP Simulator, Meta Generator & Robots | UtilnexPro',
         description: 'Analyze keyword density, preview Google search snippets, generate robots.txt directives, format XML sitemaps, and inspect URL slugs with 11 SEO tools.',
         h1: 'Online SEO Utilities & Search Engine Optimization Tools',
         intro: 'Audit on-page factors, simulate search engine result page listings, and build technical crawl directives. Designed for webmasters, digital marketers, and content creators aiming for higher organic search visibility.',
@@ -184,7 +184,7 @@ const CATEGORIES_SEO = {
         slug: 'developer-tools',
         name: 'Developer Tools',
         icon: '💻',
-        title: 'Free Online Developer Tools – JSON Formatter, Minifiers & UUIDs | AllInOneTool',
+        title: 'Free Online Developer Tools – JSON Formatter, Minifiers & UUIDs | UtilnexPro',
         description: 'Essential toolkit of 19 developer utilities. Format JSON, beautify XML, minify CSS/JS, generate UUID v4s, hash passwords, and scan QR codes.',
         h1: 'Online Developer Tools, Formatters & Code Utilities',
         intro: 'Accelerate web development workflows with zero installations. Format minified JSON payloads, inspect XML trees, compile UUID identifiers, generate cryptographic hashes, and test regular expressions client-side.',
@@ -212,7 +212,7 @@ const CATEGORIES_SEO = {
         slug: 'color-tools',
         name: 'Color Tools',
         icon: '🎨',
-        title: 'Free Online Color Tools – HEX to RGB, Contrast Checker & Palettes | AllInOneTool',
+        title: 'Free Online Color Tools – HEX to RGB, Contrast Checker & Palettes | UtilnexPro',
         description: 'Explore 5 online color utilities to convert HEX/RGB/HSL, check WCAG accessibility contrast ratios, create harmonic palettes, and extract gradients.',
         h1: 'Online Color Pickers, Converters & Contrast Tools',
         intro: 'Design accessible, visually appealing web interfaces. Convert color spaces with precision, audit foreground-to-background contrast compliance against WCAG 2.1 standards, and generate harmonic color schemes.',
@@ -240,14 +240,14 @@ const CATEGORIES_SEO = {
         slug: 'password-tools',
         name: 'Password Tools',
         icon: '🔑',
-        title: 'Free Online Password Tools – Strong Generator, Entropy & Hashes | AllInOneTool',
+        title: 'Free Online Password Tools – Strong Generator, Entropy & Hashes | UtilnexPro',
         description: 'Generate high-entropy random passwords, test passphrase resilience, calculate bit entropy, and verify cryptographic password hashes securely.',
         h1: 'Online Password Tools, Generators & Security Utilities',
         intro: 'Fortify digital security with cryptographically secure credentials. Generate random passwords, construct memorable multi-word passphrases, and evaluate brute-force crack times without leaving your device.',
         faqs: [
             {
                 question: 'Is it safe to generate passwords in an online browser tool?',
-                answer: 'Yes, because AllInOneTool generates random credentials using window.crypto.getRandomValues() entirely inside your local device memory. No password is ever transmitted, logged, or saved.'
+                answer: 'Yes, because UtilnexPro generates random credentials using window.crypto.getRandomValues() entirely inside your local device memory. No password is ever transmitted, logged, or saved.'
             },
             {
                 question: 'What makes a password truly strong?',
@@ -268,7 +268,7 @@ const CATEGORIES_SEO = {
         slug: 'miscellaneous-tools',
         name: 'Miscellaneous Tools',
         icon: '⚙️',
-        title: 'Free Online Miscellaneous Utilities – Stopwatch, Morse, Clock & Dice | AllInOneTool',
+        title: 'Free Online Miscellaneous Utilities – Stopwatch, Morse, Clock & Dice | UtilnexPro',
         description: 'Versatile collection of 8 handy web tools: precision stopwatch timer, Morse code audio translator, world clock, list randomizer, and dice roller.',
         h1: 'Miscellaneous Web Utilities & Everyday Productivity Tools',
         intro: 'A curated collection of handy daily utilities. From tracking multi-lap stopwatch intervals and decoding international Morse code to rolling polyhedral dice and checking international time zones.',

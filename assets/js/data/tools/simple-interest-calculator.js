@@ -4,7 +4,7 @@ export const config = {
     "slug": "simple-interest-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Simple Interest Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Simple Interest Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Simple Interest Calculator to calculate simple yields using linear debt rates. Fast, accurate, and 100% client-side with zero server up...",
     "primaryKeyword": "simple interest calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Simple Interest Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

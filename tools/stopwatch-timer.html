@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stopwatch and Timer – Free Online Tool | AllInOneTool</title>
+    <title>Stopwatch and Timer – Free Online Tool | UtilnexPro</title>
     <meta name="description" content="Use our free, premium Stopwatch and Timer to track time intervals with a stopwatch or set countdown timers. Fast, accurate, and 100% client-side with zero se...">
     <meta name="keywords" content="stopwatch and timer, online stopwatch and timer, free stopwatch and timer, misc tools, stopwatch and timer online free">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://allinonetool.com/tools/stopwatch-timer.html">
+    <link rel="canonical" href="https://utilnexpro.com/tools/stopwatch-timer.html">
     <meta name="tool-id" content="stopwatch-timer">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Stopwatch and Timer – Free Online Tool | AllInOneTool">
+    <meta property="og:title" content="Stopwatch and Timer – Free Online Tool | UtilnexPro">
     <meta property="og:description" content="Use our free, premium Stopwatch and Timer to track time intervals with a stopwatch or set countdown timers. Fast, accurate, and 100% client-side with zero se...">
-    <meta property="og:url" content="https://allinonetool.com/tools/stopwatch-timer.html">
-    <meta property="og:image" content="https://allinonetool.com/assets/images/og-banner.png">
-    <meta property="og:site_name" content="AllInOneTool">
+    <meta property="og:url" content="https://utilnexpro.com/tools/stopwatch-timer.html">
+    <meta property="og:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
+    <meta property="og:site_name" content="UtilnexPro">
     
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Stopwatch and Timer – Free Online Tool | AllInOneTool">
+    <meta name="twitter:title" content="Stopwatch and Timer – Free Online Tool | UtilnexPro">
     <meta name="twitter:description" content="Use our free, premium Stopwatch and Timer to track time intervals with a stopwatch or set countdown timers. Fast, accurate, and 100% client-side with zero se...">
-    <meta name="twitter:image" content="https://allinonetool.com/assets/images/og-banner.png">
+    <meta name="twitter:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,26 +38,26 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://allinonetool.com/"
+                    "item": "https://utilnexpro.com/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Miscellaneous",
-                    "item": "https://allinonetool.com/categories/miscellaneous-tools.html"
+                    "item": "https://utilnexpro.com/categories/miscellaneous-tools.html"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Stopwatch and Timer",
-                    "item": "https://allinonetool.com/tools/stopwatch-timer.html"
+                    "item": "https://utilnexpro.com/tools/stopwatch-timer.html"
                 }
             ]
         },
         {
             "@type": "WebApplication",
             "name": "Stopwatch and Timer",
-            "url": "https://allinonetool.com/tools/stopwatch-timer.html",
+            "url": "https://utilnexpro.com/tools/stopwatch-timer.html",
             "description": "Use our free, premium Stopwatch and Timer to track time intervals with a stopwatch or set countdown timers. Fast, accurate, and 100% client-side with zero se...",
             "applicationCategory": "MiscellaneousApplication",
             "operatingSystem": "All",
@@ -82,7 +84,7 @@
                     "name": "Is the Stopwatch and Timer completely free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+                        "text": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
                     }
                 },
                 {
@@ -142,6 +144,7 @@
 
                 <!-- Timer View -->
                 <div id="timer-view" style="display:none; text-align:center;">
+                    <div id="timer-error" class="status-msg error" style="display:none; margin-bottom:1rem;"></div>
                     <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
                         <input type="number" id="timer-h" class="input-control" style="width:70px;" value="0" min="0" placeholder="HH">
                         <input type="number" id="timer-m" class="input-control" style="width:70px;" value="5" min="0" placeholder="MM">
@@ -169,12 +172,12 @@
                 <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; margin-bottom:1.5rem; font-size:0.875rem;">
                     <li><a href="../index.html">Home</a></li>
                     <li>/</li>
-                    <li><a href="https://allinonetool.com/categories/miscellaneous-tools.html">Miscellaneous</a></li>
+                    <li><a href="https://utilnexpro.com/categories/miscellaneous-tools.html">Miscellaneous</a></li>
                     <li>/</li>
                     <li aria-current="page">Stopwatch and Timer</li>
                 </ol>
             </nav>
-            <h1>Stopwatch and Timer – Free Online Tool | AllInOneTool</h1>
+            <h1>Stopwatch and Timer – Free Online Tool | UtilnexPro</h1>
             <p style="font-size:1.1rem; line-height:1.7; color:var(--text-secondary);">Track time intervals with a stopwatch or set countdown timers.</p>
             <hr style="margin:2rem 0; border:0; border-top:1px solid var(--border-color);">
             <h2>How to Use Stopwatch and Timer</h2>
@@ -227,7 +230,7 @@
                     <span class="faq-icon">+</span>
                 </div>
                 <div class="faq-answer" style="padding:0 1.25rem 1rem; font-size:0.9rem; line-height:1.6; color:var(--text-secondary);">
-                    <p>Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements.</p>
+                    <p>Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements.</p>
                 </div>
             </div>
         

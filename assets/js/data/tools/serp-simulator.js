@@ -4,7 +4,7 @@ export const config = {
     "slug": "serp-simulator",
     "category": "seo",
     "categoryName": "SEO Tools",
-    "seoTitle": "Google SERP Simulator – Free SEO Tool | AllInOneTool",
+    "seoTitle": "Google SERP Simulator – Free SEO Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Google SERP Simulator to preview title tags and meta description lengths on search results. Fast, accurate, and 100% client-side with z...",
     "primaryKeyword": "google serp simulator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Google SERP Simulator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -17,6 +17,13 @@ export function init() {
         return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    function clearResults() {
+        totalBillEl.textContent = '-';
+        totalTipEl.textContent = '-';
+        perPersonTotalEl.textContent = '-';
+        perPersonTipEl.textContent = '-';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
@@ -28,16 +35,19 @@ export function init() {
         if (isNaN(bill) || bill < 0) {
             errBox.textContent = 'Please enter a valid bill amount.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
         if (isNaN(tipPct) || tipPct < 0) {
             errBox.textContent = 'Please enter a valid tip percentage (0 or greater).';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
-        if (isNaN(people) || people < 1) {
-            errBox.textContent = 'Number of people must be at least 1.';
+        if (isNaN(people) || people < 1 || String(peopleInput.value).includes('.')) {
+            errBox.textContent = 'Number of people must be a whole number of at least 1.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

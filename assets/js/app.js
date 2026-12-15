@@ -5,10 +5,18 @@ import { renderSidebar } from './components/sidebar.js';
 import { renderBreadcrumbs } from './components/breadcrumbs.js';
 import { renderFaq, initFaqAccordion } from './components/faq.js';
 import { renderRelatedTools, recordToolVisit } from './components/related-tools.js';
-import { initSearch } from './components/search-box.js';
+import { initSearch, initGlobalSearch } from './components/search-box.js';
 import { SITE_CONFIG } from './constants/site.js';
 import { CATEGORIES } from './data/categories.js';
 import { renderToolCard } from './components/tool-card.js';
+import { initAnalytics } from './analytics.js';
+
+// Apply saved/preferred theme immediately to avoid light-to-dark transition flash
+(function applyInitialTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+})();
 
 // DOM ready
 document.addEventListener('DOMContentLoaded', async () => {
@@ -50,20 +58,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const sidebarSearchSuggestions = document.getElementById('sidebar-search-suggestions');
 
     if (globalSearchBtn) {
-        globalSearchBtn.addEventListener('click', () => {
-            // Focus on sidebar search if exists or show alert/search overlay
-            if (sidebarSearchInput) {
-                sidebarSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                sidebarSearchInput.focus();
-            } else {
-                alert('Use the homepage search to find tools instantly!');
-            }
-        });
+        initGlobalSearch(globalSearchBtn, toolsSummary, pathPrefix);
     }
 
     if (sidebarSearchInput && sidebarSearchSuggestions) {
         initSearch(sidebarSearchInput, sidebarSearchSuggestions, toolsSummary, pathPrefix);
     }
+
+    initAnalytics();
 });
 
 async function assembleToolPage(toolId, toolsSummary, pathPrefix) {
@@ -260,6 +262,10 @@ function assembleStaticPage(path, toolsSummary, pathPrefix) {
     if (homeSearchInput && homeSearchSuggestions) {
         initSearch(homeSearchInput, homeSearchSuggestions, toolsSummary, pathPrefix);
     }
+
+    if (document.querySelector('.faq-item')) {
+        initFaqAccordion();
+    }
 }
 
 function renderHomepageTools(toolsSummary, pathPrefix, categoryId = 'popular') {
@@ -384,12 +390,7 @@ function injectToolSchemas(config) {
         "@type": "Organization",
         "name": SITE_CONFIG.name,
         "url": SITE_CONFIG.url,
-        "logo": `${SITE_CONFIG.url}/assets/images/logo.png`,
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "email": SITE_CONFIG.contact.email,
-            "contactType": "customer support"
-        }
+        "logo": `${SITE_CONFIG.url}/${SITE_CONFIG.logo?.squareUrl || 'assets/images/utilnexpro_logo.jpg'}`
     };
 
     // 2. WebSite Schema

@@ -37,9 +37,9 @@ export function init() {
             };
             output.value = text.replace(/[&<>"'\u00A0©®™€£¥§]/g, m => map[m] || m);
         } else if (mode === 'numeric') {
-            output.value = text.replace(/[&<>"'\u00A0-\uFFFF]/g, m => '&#' + m.charCodeAt(0) + ';');
+            output.value = text.replace(/[&<>"'\u00A0-\u{10FFFF}]/gu, m => '&#' + m.codePointAt(0) + ';');
         } else if (mode === 'hex') {
-            output.value = text.replace(/[&<>"'\u00A0-\uFFFF]/g, m => '&#x' + m.charCodeAt(0).toString(16).toUpperCase() + ';');
+            output.value = text.replace(/[&<>"'\u00A0-\u{10FFFF}]/gu, m => '&#x' + m.codePointAt(0).toString(16).toUpperCase() + ';');
         }
     }
 
@@ -76,6 +76,8 @@ export function init() {
             const orig = copyBtn.textContent;
             copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        }).catch(() => {
+            alert('Failed to copy to clipboard.');
         });
     });
 }

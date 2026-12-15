@@ -4,7 +4,7 @@ export const config = {
     "slug": "compress-pdf",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Compress PDF – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Compress PDF – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Compress PDF to reduce the file size of pdf documents client-side. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "compress pdf",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Compress PDF completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

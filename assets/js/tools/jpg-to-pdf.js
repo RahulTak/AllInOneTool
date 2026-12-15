@@ -24,17 +24,53 @@ export function init() {
         dropzone.style.display = 'flex';
     });
 
-    function process(files) {
-        files.forEach(file => {
+    function readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = (event) => {
-                imageFiles.push({ file, dataUrl: event.target.result });
-                renderList();
-            };
+            reader.onload = (event) => resolve(event.target.result);
+            reader.onerror = () => reject(new Error('Failed to read ' + file.name));
             reader.readAsDataURL(file);
         });
-        dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
+    }
+
+    async function process(files) {
+        const validFiles = [];
+        const invalidNames = [];
+
+        for (const file of files) {
+            const isJpg = file.type === 'image/jpeg' || file.type === 'image/jpg' || /\.(jpe?g)$/i.test(file.name);
+            if (!isJpg) {
+                invalidNames.push(file.name);
+            } else {
+                validFiles.push(file);
+            }
+        }
+
+        if (invalidNames.length > 0) {
+            alert('Unsupported file(s): ' + invalidNames.join(', ') + '. Please select valid JPG/JPEG images.');
+        }
+
+        if (validFiles.length === 0) {
+            if (imageFiles.length === 0) {
+                input.value = '';
+            }
+            return;
+        }
+
+        for (const file of validFiles) {
+            try {
+                const dataUrl = await readFileAsDataURL(file);
+                imageFiles.push({ file, dataUrl });
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        if (imageFiles.length > 0) {
+            renderList();
+            dropzone.style.display = 'none';
+            workspace.style.display = 'flex';
+        }
     }
 
     function renderList() {
@@ -128,7 +164,7 @@ export function init() {
             controls.appendChild(btnDown);
             controls.appendChild(btnDel);
 
-            row = card;
+            const row = card;
             row.appendChild(img);
             row.appendChild(title);
             row.appendChild(controls);

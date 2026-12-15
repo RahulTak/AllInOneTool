@@ -4,7 +4,7 @@ export const config = {
     "slug": "url-parser",
     "category": "seo",
     "categoryName": "SEO Tools",
-    "seoTitle": "URL Parser & Analyzer – Free SEO Tool | AllInOneTool",
+    "seoTitle": "URL Parser & Analyzer – Free SEO Tool | UtilnexPro",
     "metaDescription": "Use our free, premium URL Parser & Analyzer to extract hosts, hashes, ports, and query parameters from links. Fast, accurate, and 100% client-side with zero...",
     "primaryKeyword": "url parser & analyzer",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the URL Parser & Analyzer completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "caesar-cipher",
     "category": "password",
     "categoryName": "Password Tools",
-    "seoTitle": "Caesar Cipher Encoder – Free Online Tool | AllInOneTool",
+    "seoTitle": "Caesar Cipher Encoder – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Caesar Cipher Encoder to encrypt or decrypt texts using letter shift steps. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "caesar cipher encoder",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Caesar Cipher Encoder completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

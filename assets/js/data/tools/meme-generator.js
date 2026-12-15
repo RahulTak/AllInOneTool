@@ -4,7 +4,7 @@ export const config = {
     "slug": "meme-generator",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "Meme Generator – Free Image Tool | AllInOneTool",
+    "seoTitle": "Meme Generator – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Meme Generator to add top and bottom caption text overlays to your pictures. Fast, accurate, and 100% client-side with zero server uplo...",
     "primaryKeyword": "meme generator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Meme Generator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

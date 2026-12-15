@@ -4,7 +4,7 @@ export const config = {
     "slug": "pdf-page-organizer",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Organize PDF Pages – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Organize PDF Pages – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Organize PDF Pages to reorder individual document page indices visually. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "organize pdf pages",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Organize PDF Pages completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

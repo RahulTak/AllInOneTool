@@ -4,7 +4,7 @@ export const config = {
     "slug": "add-watermark-pdf",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Add PDF Watermark – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Add PDF Watermark – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Add PDF Watermark to overlay copyright branding text over all pdf document pages. Fast, accurate, and 100% client-side with zero server...",
     "primaryKeyword": "add pdf watermark",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Add PDF Watermark completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

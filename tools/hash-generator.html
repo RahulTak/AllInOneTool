@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hash Generator (SHA/MD5) – Free Developer Utility | AllInOneTool</title>
+    <title>Hash Generator (SHA/MD5) – Free Developer Utility | UtilnexPro</title>
     <meta name="description" content="Use our free, premium Hash Generator (SHA/MD5) to generate md5, sha-1, or sha-256 cryptographic hashes. Fast, accurate, and 100% client-side with zero server...">
     <meta name="keywords" content="hash generator (sha/md5), online hash generator (sha/md5), free hash generator (sha/md5), developer tools, hash generator (sha/md5) online free">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://allinonetool.com/tools/hash-generator.html">
+    <link rel="canonical" href="https://utilnexpro.com/tools/hash-generator.html">
     <meta name="tool-id" content="hash-generator">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hash Generator (SHA/MD5) – Free Developer Utility | AllInOneTool">
+    <meta property="og:title" content="Hash Generator (SHA/MD5) – Free Developer Utility | UtilnexPro">
     <meta property="og:description" content="Use our free, premium Hash Generator (SHA/MD5) to generate md5, sha-1, or sha-256 cryptographic hashes. Fast, accurate, and 100% client-side with zero server...">
-    <meta property="og:url" content="https://allinonetool.com/tools/hash-generator.html">
-    <meta property="og:image" content="https://allinonetool.com/assets/images/og-banner.png">
-    <meta property="og:site_name" content="AllInOneTool">
+    <meta property="og:url" content="https://utilnexpro.com/tools/hash-generator.html">
+    <meta property="og:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
+    <meta property="og:site_name" content="UtilnexPro">
     
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Hash Generator (SHA/MD5) – Free Developer Utility | AllInOneTool">
+    <meta name="twitter:title" content="Hash Generator (SHA/MD5) – Free Developer Utility | UtilnexPro">
     <meta name="twitter:description" content="Use our free, premium Hash Generator (SHA/MD5) to generate md5, sha-1, or sha-256 cryptographic hashes. Fast, accurate, and 100% client-side with zero server...">
-    <meta name="twitter:image" content="https://allinonetool.com/assets/images/og-banner.png">
+    <meta name="twitter:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,26 +38,26 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://allinonetool.com/"
+                    "item": "https://utilnexpro.com/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Developer Tools",
-                    "item": "https://allinonetool.com/categories/developer-tools.html"
+                    "item": "https://utilnexpro.com/categories/developer-tools.html"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Hash Generator (SHA/MD5)",
-                    "item": "https://allinonetool.com/tools/hash-generator.html"
+                    "item": "https://utilnexpro.com/tools/hash-generator.html"
                 }
             ]
         },
         {
             "@type": "WebApplication",
             "name": "Hash Generator (SHA/MD5)",
-            "url": "https://allinonetool.com/tools/hash-generator.html",
+            "url": "https://utilnexpro.com/tools/hash-generator.html",
             "description": "Use our free, premium Hash Generator (SHA/MD5) to generate md5, sha-1, or sha-256 cryptographic hashes. Fast, accurate, and 100% client-side with zero server...",
             "applicationCategory": "Developer ToolsApplication",
             "operatingSystem": "All",
@@ -82,7 +84,7 @@
                     "name": "Is the Hash Generator (SHA/MD5) completely free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+                        "text": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
                     }
                 },
                 {
@@ -131,17 +133,38 @@
 
                 <div class="options-grid" style="grid-template-columns: 1fr; gap:0.75rem; margin-top:1rem;">
                     <div class="form-group">
-                        <label>MD5</label>
-                        <input type="text" id="hash-md5" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                        <label for="hash-md5">MD5</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="hash-md5" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                            <button type="button" class="btn btn-secondary hash-copy-btn" data-target="hash-md5">Copy</button>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>SHA-256</label>
-                        <input type="text" id="hash-sha256" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                        <label for="hash-sha1">SHA-1</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="hash-sha1" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                            <button type="button" class="btn btn-secondary hash-copy-btn" data-target="hash-sha1">Copy</button>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>SHA-512</label>
-                        <input type="text" id="hash-sha512" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                        <label for="hash-sha256">SHA-256</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="hash-sha256" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                            <button type="button" class="btn btn-secondary hash-copy-btn" data-target="hash-sha256">Copy</button>
+                        </div>
                     </div>
+                    <div class="form-group">
+                        <label for="hash-sha512">SHA-512</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="hash-sha512" readonly class="input-control" style="font-family:var(--font-mono); font-size:0.85rem;">
+                            <button type="button" class="btn btn-secondary hash-copy-btn" data-target="hash-sha512">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-row" style="margin-top:1rem;">
+                    <button type="button" class="btn btn-secondary" id="hash-clear">Clear</button>
+                    <button type="button" class="btn btn-secondary" id="hash-reset">Reset</button>
                 </div>
             </div>
             
@@ -154,12 +177,12 @@
                 <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; margin-bottom:1.5rem; font-size:0.875rem;">
                     <li><a href="../index.html">Home</a></li>
                     <li>/</li>
-                    <li><a href="https://allinonetool.com/categories/developer-tools.html">Developer Tools</a></li>
+                    <li><a href="https://utilnexpro.com/categories/developer-tools.html">Developer Tools</a></li>
                     <li>/</li>
                     <li aria-current="page">Hash Generator (SHA/MD5)</li>
                 </ol>
             </nav>
-            <h1>Hash Generator (SHA/MD5) – Free Developer Utility | AllInOneTool</h1>
+            <h1>Hash Generator (SHA/MD5) – Free Developer Utility | UtilnexPro</h1>
             <p style="font-size:1.1rem; line-height:1.7; color:var(--text-secondary);">Generate MD5, SHA-1, or SHA-256 cryptographic hashes.</p>
             <hr style="margin:2rem 0; border:0; border-top:1px solid var(--border-color);">
             <h2>How to Use Hash Generator (SHA/MD5)</h2>
@@ -212,7 +235,7 @@
                     <span class="faq-icon">+</span>
                 </div>
                 <div class="faq-answer" style="padding:0 1.25rem 1rem; font-size:0.9rem; line-height:1.6; color:var(--text-secondary);">
-                    <p>Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements.</p>
+                    <p>Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements.</p>
                 </div>
             </div>
         

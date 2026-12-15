@@ -4,7 +4,7 @@ export const config = {
     "slug": "speed-converter",
     "category": "converter",
     "categoryName": "Converters",
-    "seoTitle": "Speed Converter – Convert Online Free | AllInOneTool",
+    "seoTitle": "Speed Converter – Convert Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Speed Converter to convert velocity metrics (mph, kph, knots, m/s). Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "speed converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Speed Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

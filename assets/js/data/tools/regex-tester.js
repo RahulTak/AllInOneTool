@@ -4,7 +4,7 @@ export const config = {
     "slug": "regex-tester",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "Regex Tester – Free Developer Utility | AllInOneTool",
+    "seoTitle": "Regex Tester – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium Regex Tester to test regular expressions against input texts in real-time. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "regex tester",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Regex Tester completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

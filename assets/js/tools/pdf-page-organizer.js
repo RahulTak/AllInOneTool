@@ -32,32 +32,53 @@ export function init() {
     });
 
     async function process(file) {
-        pdfBytes = await file.arrayBuffer();
-        
-        const loadingTask = pdfjsLib.getDocument({ data: pdfBytes });
-        const pdf = await loadingTask.promise;
-        const total = pdf.numPages;
-
-        pagesArr = [];
-        for (let i = 1; i <= total; i++) {
-            const page = await pdf.getPage(i);
-            const viewport = page.getViewport({ scale: 0.25 });
-            const canvas = document.createElement('canvas');
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            const ctx = canvas.getContext('2d');
-            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-            
-            pagesArr.push({
-                originalIdx: i - 1, // 0-indexed
-                currentRot: 0, // rotation offset: 0, 90, 180, 270
-                thumbUrl: canvas.toDataURL()
-            });
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            alert('Please select a valid PDF file.');
+            input.value = '';
+            return;
         }
 
-        dropzone.style.display = 'none';
-        workspace.style.display = 'flex';
-        renderPages();
+        try {
+            pdfBytes = await file.arrayBuffer();
+
+            const loadingTask = pdfjsLib.getDocument({ data: pdfBytes });
+            const pdf = await loadingTask.promise;
+            const total = pdf.numPages;
+
+            pagesArr = [];
+            for (let i = 1; i <= total; i++) {
+                const page = await pdf.getPage(i);
+                const viewport = page.getViewport({ scale: 0.25 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext('2d');
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                pagesArr.push({
+                    originalIdx: i - 1, // 0-indexed
+                    currentRot: 0, // rotation offset: 0, 90, 180, 270
+                    thumbUrl: canvas.toDataURL()
+                });
+            }
+
+            dropzone.style.display = 'none';
+            workspace.style.display = 'flex';
+            renderPages();
+        } catch (err) {
+            console.error('Failed to load PDF:', err);
+            const isPassword = err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2);
+            alert(isPassword
+                ? 'This PDF is password-protected. Please unlock it first.'
+                : 'Invalid or corrupted PDF file. Please upload a valid PDF.');
+            input.value = '';
+            pdfBytes = null;
+            pagesArr = [];
+            list.innerHTML = '';
+            workspace.style.display = 'none';
+            dropzone.style.display = 'flex';
+        }
     }
 
     function renderPages() {

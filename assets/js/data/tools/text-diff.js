@@ -4,7 +4,7 @@ export const config = {
     "slug": "text-diff",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Text Diff Checker – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Text Diff Checker – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Text Diff Checker to compare two text pieces to highlight additions and deletions. Fast, accurate, and 100% client-side with zero serve...",
     "primaryKeyword": "text diff checker",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Text Diff Checker completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

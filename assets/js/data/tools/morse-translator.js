@@ -4,7 +4,7 @@ export const config = {
     "slug": "morse-translator",
     "category": "misc",
     "categoryName": "Miscellaneous Tools",
-    "seoTitle": "Morse Code Translator – Free Online Tool | AllInOneTool",
+    "seoTitle": "Morse Code Translator – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Morse Code Translator to translate alphabet texts to morse signals. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "morse code translator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Morse Code Translator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

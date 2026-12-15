@@ -4,7 +4,7 @@ export const config = {
     "slug": "compound-interest-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Compound Interest Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Compound Interest Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Compound Interest Calculator to calculate financial yields using compound formulas. Fast, accurate, and 100% client-side with zero serv...",
     "primaryKeyword": "compound interest calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Compound Interest Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

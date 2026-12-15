@@ -84,20 +84,55 @@ export function init() {
         }
     });
 
-    function handleFiles(e) {
+    async function handleFiles(e) {
         const files = Array.from(e.target.files);
         if (files.length === 0) return;
 
-        selectedFiles = files;
-        fileList.innerHTML = selectedFiles.map((file) => `
+        const validFiles = [];
+        for (const file of files) {
+            const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+            if (!isPdf) {
+                alert('Please select a valid PDF file: ' + file.name);
+                continue;
+            }
+            try {
+                if (typeof PDFLib !== 'undefined') {
+                    const bytes = await file.arrayBuffer();
+                    const doc = await PDFLib.PDFDocument.load(bytes);
+                    const pages = doc.getPages();
+                    if (!pages || pages.length === 0) {
+                        throw new Error('No pages found');
+                    }
+                }
+                validFiles.push(file);
+            } catch (err) {
+                alert('Invalid, corrupted, or password-protected PDF file: ' + file.name);
+            }
+        }
+
+        if (validFiles.length === 0) {
+            fileInput.value = '';
+            selectedFiles = [];
+            workspace.style.display = 'none';
+            uploadZone.style.display = 'flex';
+            return;
+        }
+
+        selectedFiles = validFiles;
+        fileList.innerHTML = selectedFiles.map((file) => {
+            const sizeStr = file.size >= 1024 * 1024
+                ? (file.size / (1024 * 1024)).toFixed(2) + ' MB'
+                : Math.max(1, Math.round(file.size / 1024)) + ' KB';
+            return `
             <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background-color: var(--bg-primary);">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <span>📄</span>
                     <span style="font-weight: 500; font-size: 0.9rem;">${file.name}</span>
-                    <span style="font-size: 0.75rem; color: var(--text-tertiary);">(dots KB)</span>
+                    <span style="font-size: 0.75rem; color: var(--text-tertiary);">(${sizeStr})</span>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
         uploadZone.style.display = 'none';
         workspace.style.display = 'flex';

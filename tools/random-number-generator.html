@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Number Generator – Free Online Tool | AllInOneTool</title>
+    <title>Random Number Generator – Free Online Tool | UtilnexPro</title>
     <meta name="description" content="Use our free, premium Random Number Generator to generate sets of random numbers within ranges. Fast, accurate, and 100% client-side with zero server uploads.">
     <meta name="keywords" content="random number generator, online random number generator, free random number generator, misc tools, random number generator online free">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://allinonetool.com/tools/random-number-generator.html">
+    <link rel="canonical" href="https://utilnexpro.com/tools/random-number-generator.html">
     <meta name="tool-id" content="random-number-generator">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Random Number Generator – Free Online Tool | AllInOneTool">
+    <meta property="og:title" content="Random Number Generator – Free Online Tool | UtilnexPro">
     <meta property="og:description" content="Use our free, premium Random Number Generator to generate sets of random numbers within ranges. Fast, accurate, and 100% client-side with zero server uploads.">
-    <meta property="og:url" content="https://allinonetool.com/tools/random-number-generator.html">
-    <meta property="og:image" content="https://allinonetool.com/assets/images/og-banner.png">
-    <meta property="og:site_name" content="AllInOneTool">
+    <meta property="og:url" content="https://utilnexpro.com/tools/random-number-generator.html">
+    <meta property="og:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
+    <meta property="og:site_name" content="UtilnexPro">
     
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Random Number Generator – Free Online Tool | AllInOneTool">
+    <meta name="twitter:title" content="Random Number Generator – Free Online Tool | UtilnexPro">
     <meta name="twitter:description" content="Use our free, premium Random Number Generator to generate sets of random numbers within ranges. Fast, accurate, and 100% client-side with zero server uploads.">
-    <meta name="twitter:image" content="https://allinonetool.com/assets/images/og-banner.png">
+    <meta name="twitter:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,26 +38,26 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://allinonetool.com/"
+                    "item": "https://utilnexpro.com/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Miscellaneous",
-                    "item": "https://allinonetool.com/categories/miscellaneous-tools.html"
+                    "item": "https://utilnexpro.com/categories/miscellaneous-tools.html"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Random Number Generator",
-                    "item": "https://allinonetool.com/tools/random-number-generator.html"
+                    "item": "https://utilnexpro.com/tools/random-number-generator.html"
                 }
             ]
         },
         {
             "@type": "WebApplication",
             "name": "Random Number Generator",
-            "url": "https://allinonetool.com/tools/random-number-generator.html",
+            "url": "https://utilnexpro.com/tools/random-number-generator.html",
             "description": "Use our free, premium Random Number Generator to generate sets of random numbers within ranges. Fast, accurate, and 100% client-side with zero server uploads.",
             "applicationCategory": "MiscellaneousApplication",
             "operatingSystem": "All",
@@ -82,7 +84,7 @@
                     "name": "Is the Random Number Generator completely free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+                        "text": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
                     }
                 },
                 {
@@ -124,6 +126,7 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="rand-error" class="status-msg error" style="display:none;"></div>
             <div class="options-grid">
                 <div class="form-group">
                     <label for="rand-min">Minimum Limit</label>
@@ -134,17 +137,24 @@
                     <input type="number" id="rand-max" class="input-control" value="100">
                 </div>
                 <div class="form-group">
-                    <label for="rand-quantity">Quantity</label>
+                    <label for="rand-quantity">Quantity (1-1000)</label>
                     <input type="number" id="rand-quantity" class="input-control" value="5" min="1" max="1000">
+                </div>
+                <div class="form-group" style="justify-content:center;">
+                    <label style="cursor:pointer; display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="rand-unique"> Unique Numbers Only
+                    </label>
                 </div>
             </div>
 
-            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; text-align:center; font-size:1.5rem; font-weight:800; color:var(--primary-color);" id="rand-result">
+            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; text-align:center; font-size:1.5rem; font-weight:800; color:var(--primary-color); overflow-wrap:anywhere;" id="rand-result">
                 -
             </div>
 
             <div class="action-row" style="margin-top:1.5rem;">
-                <button class="btn btn-primary" id="rand-btn-generate" style="width:100%;">Generate Random Numbers</button>
+                <button type="button" class="btn btn-secondary" id="rand-btn-reset">Reset</button>
+                <button type="button" class="btn btn-secondary" id="rand-btn-copy">Copy Result</button>
+                <button type="button" class="btn btn-primary" id="rand-btn-generate">Generate Random Numbers</button>
             </div>
         </div>
         
@@ -157,12 +167,12 @@
                 <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; margin-bottom:1.5rem; font-size:0.875rem;">
                     <li><a href="../index.html">Home</a></li>
                     <li>/</li>
-                    <li><a href="https://allinonetool.com/categories/miscellaneous-tools.html">Miscellaneous</a></li>
+                    <li><a href="https://utilnexpro.com/categories/miscellaneous-tools.html">Miscellaneous</a></li>
                     <li>/</li>
                     <li aria-current="page">Random Number Generator</li>
                 </ol>
             </nav>
-            <h1>Random Number Generator – Free Online Tool | AllInOneTool</h1>
+            <h1>Random Number Generator – Free Online Tool | UtilnexPro</h1>
             <p style="font-size:1.1rem; line-height:1.7; color:var(--text-secondary);">Generate sets of random numbers within ranges.</p>
             <hr style="margin:2rem 0; border:0; border-top:1px solid var(--border-color);">
             <h2>How to Use Random Number Generator</h2>
@@ -215,7 +225,7 @@
                     <span class="faq-icon">+</span>
                 </div>
                 <div class="faq-answer" style="padding:0 1.25rem 1rem; font-size:0.9rem; line-height:1.6; color:var(--text-secondary);">
-                    <p>Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements.</p>
+                    <p>Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements.</p>
                 </div>
             </div>
         

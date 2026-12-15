@@ -4,7 +4,7 @@ export const config = {
     "slug": "stopwatch-timer",
     "category": "misc",
     "categoryName": "Miscellaneous Tools",
-    "seoTitle": "Stopwatch and Timer – Free Online Tool | AllInOneTool",
+    "seoTitle": "Stopwatch and Timer – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Stopwatch and Timer to track time intervals with a stopwatch or set countdown timers. Fast, accurate, and 100% client-side with zero se...",
     "primaryKeyword": "stopwatch and timer",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Stopwatch and Timer completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

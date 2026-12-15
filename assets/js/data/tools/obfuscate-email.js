@@ -4,7 +4,7 @@ export const config = {
     "slug": "obfuscate-email",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Email Address Obfuscator – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Email Address Obfuscator – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Email Address Obfuscator to scramble email links to prevent bots from scraping addresses. Fast, accurate, and 100% client-side with zer...",
     "primaryKeyword": "email address obfuscator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Email Address Obfuscator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

@@ -4,7 +4,7 @@ export const config = {
     "slug": "power-converter",
     "category": "converter",
     "categoryName": "Converters",
-    "seoTitle": "Power Converter – Convert Online Free | AllInOneTool",
+    "seoTitle": "Power Converter – Convert Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Power Converter to convert power units (watts, horsepower, kw). Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "power converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Power Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

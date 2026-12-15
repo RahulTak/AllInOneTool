@@ -4,7 +4,7 @@ export const config = {
     "slug": "pdf-metadata-editor",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "PDF Metadata Editor – Free PDF Tool | AllInOneTool",
+    "seoTitle": "PDF Metadata Editor – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium PDF Metadata Editor to edit pdf fields (title, author, subject, keywords). Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "pdf metadata editor",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the PDF Metadata Editor completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

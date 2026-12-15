@@ -4,7 +4,7 @@ export const config = {
     "slug": "html-entities-converter",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "HTML Entities Converter – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "HTML Entities Converter – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium HTML Entities Converter to safely encode special layout characters to escape html. Fast, accurate, and 100% client-side with zero serve...",
     "primaryKeyword": "html entities converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the HTML Entities Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

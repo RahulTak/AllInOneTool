@@ -4,7 +4,7 @@ export const config = {
     "slug": "png-to-svg",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "PNG to SVG Converter – Free Image Tool | AllInOneTool",
+    "seoTitle": "PNG to SVG Converter – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium PNG to SVG Converter to trace bitmap images into vector svgs in your browser. Fast, accurate, and 100% client-side with zero server upl...",
     "primaryKeyword": "png to svg converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the PNG to SVG Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

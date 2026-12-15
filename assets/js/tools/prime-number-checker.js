@@ -41,21 +41,32 @@ export function init() {
         return pFactors;
     }
 
+    function clearResults() {
+        numLabel.textContent = 'Inspected Number: -';
+        statusEl.textContent = '-';
+        statusEl.style.color = '';
+        descEl.textContent = '-';
+        countEl.textContent = '-';
+        factorizeEl.textContent = '-';
+        allFactorsEl.textContent = '-';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
 
         const val = numInput.value.trim();
-        const n = parseInt(val, 10);
-
-        if (isNaN(n)) {
+        if (!/^-?\d+$/.test(val)) {
             errBox.textContent = 'Please enter a valid whole integer.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
-        if (Math.abs(n) > Number.MAX_SAFE_INTEGER) {
+        const n = Number(val);
+        if (!Number.isSafeInteger(n)) {
             errBox.textContent = 'Number is too large for safe integer calculation.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

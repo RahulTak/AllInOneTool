@@ -4,7 +4,7 @@ export const config = {
     "slug": "discount-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Discount Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Discount Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Discount Calculator to find discount savings rates and net final retail sales. Fast, accurate, and 100% client-side with zero server up...",
     "primaryKeyword": "discount calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Discount Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

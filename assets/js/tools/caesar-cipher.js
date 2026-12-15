@@ -5,23 +5,47 @@ export function init() {
     const shift = document.getElementById('caesar-shift');
     const clearBtn = document.getElementById('caesar-clear');
     const copyBtn = document.getElementById('caesar-copy');
+    const errBox = document.getElementById('caesar-error');
 
     if (!input) return;
 
-    function runCipher() {
-        const text = input.value;
-        let sVal = parseInt(shift.value) || 3;
-        const op = mode.value;
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+    }
 
-        if (op === 'decode') sVal = (26 - sVal) % 26;
+    function clearError() {
+        if (errBox) {
+            errBox.textContent = '';
+            errBox.style.display = 'none';
+        }
+    }
+
+    function runCipher() {
+        clearError();
+        const text = input.value;
+        const rawShift = shift.value.trim();
+        if (!rawShift || !/^-?\d+$/.test(rawShift)) {
+            output.value = '';
+            showError('Enter a valid integer shift value (e.g. 0, 3, -3, 26).');
+            return;
+        }
+
+        let sVal = parseInt(rawShift, 10);
+        if (mode.value === 'decode') {
+            sVal = -sVal;
+        }
+        const normShift = ((sVal % 26) + 26) % 26;
 
         let result = '';
         for (let i = 0; i < text.length; i++) {
-            let code = text.charCodeAt(i);
+            const code = text.charCodeAt(i);
             if (code >= 65 && code <= 90) {
-                result += String.fromCharCode(((code - 65 + sVal) % 26) + 65);
+                result += String.fromCharCode(((code - 65 + normShift) % 26) + 65);
             } else if (code >= 97 && code <= 122) {
-                result += String.fromCharCode(((code - 97 + sVal) % 26) + 97);
+                result += String.fromCharCode(((code - 97 + normShift) % 26) + 97);
             } else {
                 result += text.charAt(i);
             }
@@ -34,11 +58,13 @@ export function init() {
     mode.addEventListener('change', runCipher);
 
     clearBtn.addEventListener('click', () => {
+        clearError();
         input.value = '';
         output.value = '';
     });
 
     copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(output.value).then(() => alert('Copied Caesar result!'));
+        if (!output.value) return;
+        navigator.clipboard.writeText(output.value).then(() => alert('Copied Caesar result!')).catch(() => {});
     });
 }

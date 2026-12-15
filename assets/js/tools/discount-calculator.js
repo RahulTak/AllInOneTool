@@ -18,27 +18,40 @@ export function init() {
         return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    function clearResults() {
+        resFinal.textContent = '-';
+        resSavings.textContent = '-';
+        breakOrig.textContent = '-';
+        breakPct.textContent = '-';
+        breakAmt.textContent = '-';
+        breakTax.textContent = '-';
+    }
+
     function calculate() {
         errBox.style.display = 'none';
         errBox.textContent = '';
 
         const price = parseFloat(priceInput.value);
         const discountPct = parseFloat(pctInput.value);
-        const taxPct = parseFloat(taxInput.value) || 0;
+        const rawTax = taxInput.value.trim();
+        const taxPct = rawTax === '' ? 0 : parseFloat(rawTax);
 
         if (isNaN(price) || price < 0) {
             errBox.textContent = 'Please enter a valid original price (0 or greater).';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
         if (isNaN(discountPct) || discountPct < 0 || discountPct > 100) {
             errBox.textContent = 'Please enter a discount percentage between 0% and 100%.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
-        if (taxPct < 0 || taxPct > 100) {
+        if (isNaN(taxPct) || taxPct < 0 || taxPct > 100) {
             errBox.textContent = 'Sales tax percentage must be between 0% and 100%.';
             errBox.style.display = 'block';
+            clearResults();
             return;
         }
 

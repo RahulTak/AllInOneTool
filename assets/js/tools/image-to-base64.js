@@ -31,6 +31,11 @@ export function init() {
     });
 
     function process(file) {
+        if (!file.type.startsWith('image/') && !/\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(file.name)) {
+            alert('Unsupported file format. Please upload a valid image file.');
+            input.value = '';
+            return;
+        }
         dropzone.style.display = 'none';
         loader.style.display = 'flex';
         statusText.textContent = 'Converting image to Base64...';

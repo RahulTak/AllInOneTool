@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuel Cost Calculator – Calculate Online Free | AllInOneTool</title>
+    <title>Fuel Cost Calculator – Calculate Online Free | UtilnexPro</title>
     <meta name="description" content="Use our free, premium Fuel Cost Calculator to calculate trip fuel consumption, cost estimates, and mileage margins. Fast, accurate, and 100% client-side with...">
     <meta name="keywords" content="fuel cost calculator, online fuel cost calculator, free fuel cost calculator, calculator tools, fuel cost calculator online free">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://allinonetool.com/tools/fuel-cost-calculator.html">
+    <link rel="canonical" href="https://utilnexpro.com/tools/fuel-cost-calculator.html">
     <meta name="tool-id" content="fuel-cost-calculator">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Fuel Cost Calculator – Calculate Online Free | AllInOneTool">
+    <meta property="og:title" content="Fuel Cost Calculator – Calculate Online Free | UtilnexPro">
     <meta property="og:description" content="Use our free, premium Fuel Cost Calculator to calculate trip fuel consumption, cost estimates, and mileage margins. Fast, accurate, and 100% client-side with...">
-    <meta property="og:url" content="https://allinonetool.com/tools/fuel-cost-calculator.html">
-    <meta property="og:image" content="https://allinonetool.com/assets/images/og-banner.png">
-    <meta property="og:site_name" content="AllInOneTool">
+    <meta property="og:url" content="https://utilnexpro.com/tools/fuel-cost-calculator.html">
+    <meta property="og:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
+    <meta property="og:site_name" content="UtilnexPro">
     
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fuel Cost Calculator – Calculate Online Free | AllInOneTool">
+    <meta name="twitter:title" content="Fuel Cost Calculator – Calculate Online Free | UtilnexPro">
     <meta name="twitter:description" content="Use our free, premium Fuel Cost Calculator to calculate trip fuel consumption, cost estimates, and mileage margins. Fast, accurate, and 100% client-side with...">
-    <meta name="twitter:image" content="https://allinonetool.com/assets/images/og-banner.png">
+    <meta name="twitter:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,26 +38,26 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://allinonetool.com/"
+                    "item": "https://utilnexpro.com/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Calculators",
-                    "item": "https://allinonetool.com/categories/calculators.html"
+                    "item": "https://utilnexpro.com/categories/calculators.html"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Fuel Cost Calculator",
-                    "item": "https://allinonetool.com/tools/fuel-cost-calculator.html"
+                    "item": "https://utilnexpro.com/tools/fuel-cost-calculator.html"
                 }
             ]
         },
         {
             "@type": "WebApplication",
             "name": "Fuel Cost Calculator",
-            "url": "https://allinonetool.com/tools/fuel-cost-calculator.html",
+            "url": "https://utilnexpro.com/tools/fuel-cost-calculator.html",
             "description": "Use our free, premium Fuel Cost Calculator to calculate trip fuel consumption, cost estimates, and mileage margins. Fast, accurate, and 100% client-side with...",
             "applicationCategory": "CalculatorsApplication",
             "operatingSystem": "All",
@@ -82,7 +84,7 @@
                     "name": "Is the Fuel Cost Calculator completely free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+                        "text": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
                     }
                 },
                 {
@@ -124,23 +126,29 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="fuel-error" style="display:none; color:var(--error-color); background:rgba(255,0,0,0.1); border:1px solid var(--error-color); padding:0.75rem; border-radius:var(--radius-sm); font-size:0.9rem; margin-bottom:1rem;"></div>
+
             <div class="options-grid">
                 <div class="form-group">
                     <label for="fuel-distance">One-Way Distance (km)</label>
-                    <input type="number" id="fuel-distance" class="input-control" value="100">
+                    <input type="number" id="fuel-distance" class="input-control" value="100" min="0" step="any">
                 </div>
                 <div class="form-group">
                     <label for="fuel-consumption">Mileage (L/100km)</label>
-                    <input type="number" id="fuel-consumption" class="input-control" value="8">
+                    <input type="number" id="fuel-consumption" class="input-control" value="8" min="0" step="any">
                 </div>
                 <div class="form-group">
                     <label for="fuel-price">Fuel price per Liter ($)</label>
-                    <input type="number" id="fuel-price" class="input-control" value="1.5" step="0.01">
+                    <input type="number" id="fuel-price" class="input-control" value="1.5" min="0" step="0.01">
                 </div>
             </div>
 
             <div class="form-group" style="display:flex; align-items:center; margin-top:0.5rem;">
                 <label style="cursor:pointer;"><input type="checkbox" id="fuel-round-trip" checked> Calculate round-trip cost</label>
+            </div>
+
+            <div class="action-row" style="margin-top:1rem;">
+                <button type="button" class="btn btn-secondary" id="fuel-reset">Reset</button>
             </div>
 
             <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
@@ -158,12 +166,12 @@
                 <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; margin-bottom:1.5rem; font-size:0.875rem;">
                     <li><a href="../index.html">Home</a></li>
                     <li>/</li>
-                    <li><a href="https://allinonetool.com/categories/calculators.html">Calculators</a></li>
+                    <li><a href="https://utilnexpro.com/categories/calculators.html">Calculators</a></li>
                     <li>/</li>
                     <li aria-current="page">Fuel Cost Calculator</li>
                 </ol>
             </nav>
-            <h1>Fuel Cost Calculator – Calculate Online Free | AllInOneTool</h1>
+            <h1>Fuel Cost Calculator – Calculate Online Free | UtilnexPro</h1>
             <p style="font-size:1.1rem; line-height:1.7; color:var(--text-secondary);">Calculate trip fuel consumption, cost estimates, and mileage margins.</p>
             <hr style="margin:2rem 0; border:0; border-top:1px solid var(--border-color);">
             <h2>How to Use Fuel Cost Calculator</h2>
@@ -216,7 +224,7 @@
                     <span class="faq-icon">+</span>
                 </div>
                 <div class="faq-answer" style="padding:0 1.25rem 1rem; font-size:0.9rem; line-height:1.6; color:var(--text-secondary);">
-                    <p>Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements.</p>
+                    <p>Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements.</p>
                 </div>
             </div>
         

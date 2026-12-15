@@ -10,7 +10,7 @@ export function init() {
     document.addEventListener('keydown', (e) => {
         if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
         const key = e.key;
-        if (/[0-9./*+-%()]/.test(key)) {
+        if (/[0-9./*+%()-]/.test(key)) {
             expr += key;
             display.value = expr;
         } else if (key === 'Enter') {
@@ -70,16 +70,22 @@ export function init() {
     });
 
     function evaluate() {
+        if (!expr.trim()) return;
         try {
             let query = expr
-                .replace(/sin(/g, 'Math.sin(')
-                .replace(/cos(/g, 'Math.cos(')
-                .replace(/tan(/g, 'Math.tan(')
-                .replace(/log(/g, 'Math.log10(')
-                .replace(/ln(/g, 'Math.log(')
-                .replace(/sqrt(/g, 'Math.sqrt(');
-            
+                .replace(/sin\(/g, 'Math.sin(')
+                .replace(/cos\(/g, 'Math.cos(')
+                .replace(/tan\(/g, 'Math.tan(')
+                .replace(/log\(/g, 'Math.log10(')
+                .replace(/ln\(/g, 'Math.log(')
+                .replace(/sqrt\(/g, 'Math.sqrt(');
+
             const result = eval(query);
+            if (typeof result !== 'number' || !Number.isFinite(result)) {
+                display.value = 'Error';
+                expr = '';
+                return;
+            }
             display.value = result;
             expr = String(result);
         } catch (e) {

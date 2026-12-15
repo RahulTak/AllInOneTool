@@ -1,6 +1,8 @@
 export function init() {
     const dob = document.getElementById('age-dob');
     const targetDate = document.getElementById('age-today');
+    const resetBtn = document.getElementById('age-reset');
+    const errBox = document.getElementById('age-error');
     const panel = document.getElementById('age-results-panel');
     const exactAge = document.getElementById('age-exact');
     const totMonths = document.getElementById('age-tot-months');
@@ -13,17 +15,57 @@ export function init() {
 
     if (!dob) return;
 
-    const today = new Date().toISOString().split('T')[0];
+    function formatLocalIso(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        const [y, m, d] = str.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return dt;
+    }
+
+    const today = formatLocalIso(new Date());
     targetDate.value = today;
 
-    function calculate() {
-        const d1 = new Date(dob.value);
-        const d2 = new Date(targetDate.value);
+    function clearError() {
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+    }
 
-        if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return;
+    function showError(msg) {
+        if (errBox) {
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+        }
+        panel.style.display = 'none';
+    }
+
+    function calculate() {
+        clearError();
+
+        if (!dob.value) {
+            panel.style.display = 'none';
+            return;
+        }
+
+        const d1 = parseLocalDate(dob.value);
+        const d2 = parseLocalDate(targetDate.value);
+
+        if (!d1 || !d2) {
+            showError('Please enter valid dates for Date of Birth and Calculate Age As Of.');
+            return;
+        }
 
         if (d1 > d2) {
-            alert('Date of birth cannot be after calculation date.');
+            showError('Date of birth cannot be after calculation date.');
             return;
         }
 
@@ -67,4 +109,13 @@ export function init() {
 
     dob.addEventListener('change', calculate);
     targetDate.addEventListener('change', calculate);
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            dob.value = '';
+            targetDate.value = formatLocalIso(new Date());
+            clearError();
+            panel.style.display = 'none';
+        });
+    }
 }

@@ -4,7 +4,7 @@ export const config = {
     "slug": "coin-flip",
     "category": "misc",
     "categoryName": "Miscellaneous Tools",
-    "seoTitle": "Coin Flip Simulator – Free Online Tool | AllInOneTool",
+    "seoTitle": "Coin Flip Simulator – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Coin Flip Simulator to flip virtual coins and track session outcomes ratios. Fast, accurate, and 100% client-side with zero server uplo...",
     "primaryKeyword": "coin flip simulator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Coin Flip Simulator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

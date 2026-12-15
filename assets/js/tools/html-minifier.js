@@ -11,7 +11,11 @@ export function init() {
 
     minifyBtn.addEventListener('click', () => {
         let val = input.value;
-        if (!val.trim()) return;
+        if (!val.trim()) {
+            output.value = '';
+            actionRow.style.display = 'none';
+            return;
+        }
 
         val = val.replace(/<!--[\s\S]*?-->/g, '');
 
@@ -42,10 +46,12 @@ export function init() {
     });
 
     copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(output.value).then(() => alert('Copied HTML!'));
+        if (!output.value) return;
+        navigator.clipboard.writeText(output.value).then(() => alert('Copied HTML!')).catch(() => alert('Failed to copy to clipboard.'));
     });
 
     downloadBtn.addEventListener('click', () => {
+        if (!output.value) return;
         const blob = new Blob([output.value], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

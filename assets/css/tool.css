@@ -8,6 +8,7 @@
     border-radius: var(--radius-md);
     padding: 2rem;
     box-shadow: var(--card-shadow);
+    min-width: 0;
 }
 
 .tool-title-row {
@@ -18,6 +19,7 @@
     font-size: 1.75rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
 }
 
 .tool-title-row p {
@@ -31,6 +33,7 @@
     flex-direction: column;
     gap: 0.5rem;
     width: 100%;
+    min-width: 0;
 }
 
 .form-group label {
@@ -191,8 +194,68 @@ textarea.input-control {
 .action-row {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1rem;
+}
+
+@media (max-width: 767px) {
+    .tool-panels {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .tool-workspace,
+    .tool-detail-section {
+        padding: 1.25rem;
+    }
+
+    .tool-workspace .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .calc-container {
+        padding: 0.75rem !important;
+        width: 100%;
+    }
+
+    .calc-container .calc-btn {
+        padding: 0.625rem 0.25rem;
+        min-width: 0;
+        font-size: 0.875rem;
+    }
+
+    .tool-workspace .contrast-results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        padding: 1rem;
+        gap: 1rem;
+    }
+}
+
+.contrast-results-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    background-color: var(--bg-primary);
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+@media (max-width: 359px) {
+    .tool-workspace .contrast-results-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 359px) {
+    .tool-workspace .options-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
 }
 
 /* Status Notifications */
@@ -258,6 +321,7 @@ textarea.input-control {
     font-size: 1.35rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
 }
 
 .tool-detail-list {
@@ -300,4 +364,31 @@ textarea.input-control {
 .tool-detail-item-content p {
     color: var(--text-secondary);
     font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    .tool-workspace .bmi-imperial-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .hc-table thead {
+        display: none;
+    }
+
+    .hc-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .hc-table tbody td {
+        display: block;
+        width: 100%;
+        padding: 0 !important;
+    }
+
+    .hc-table tbody td:first-child {
+        grid-column: 1 / -1;
+    }
 }

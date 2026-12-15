@@ -4,7 +4,7 @@ export const config = {
     "slug": "password-strength",
     "category": "password",
     "categoryName": "Password Tools",
-    "seoTitle": "Password Strength Tester – Free Online Tool | AllInOneTool",
+    "seoTitle": "Password Strength Tester – Free Online Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Password Strength Tester to analyze password passwords to test entropy and cracks. Fast, accurate, and 100% client-side with zero serve...",
     "primaryKeyword": "password strength tester",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Password Strength Tester completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

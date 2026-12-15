@@ -4,7 +4,7 @@ export const config = {
     "slug": "find-and-replace",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Find and Replace – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Find and Replace – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Find and Replace to find query keywords and replace them with new strings. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "find and replace",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Find and Replace completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

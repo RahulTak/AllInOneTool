@@ -33,9 +33,20 @@ export function init() {
     });
 
     async function process(file) {
+        const isValidSpreadsheet = /\.(xlsx|xls|csv)$/i.test(file.name);
+        if (!isValidSpreadsheet) {
+            alert('Unsupported file format. Please upload an Excel (.xlsx, .xls) or CSV (.csv) file.');
+            reset.click();
+            return;
+        }
+
         try {
             const arrayBuffer = await file.arrayBuffer();
             workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
+
+            if (!workbook || !workbook.SheetNames || workbook.SheetNames.length === 0) {
+                throw new Error('No worksheets found in the uploaded file.');
+            }
 
             sheetSelect.innerHTML = '';
             workbook.SheetNames.forEach(name => {

@@ -43,8 +43,8 @@ export function init() {
 
         totalCharsEl.textContent = text.length.toLocaleString();
 
-        // Extract words, lowercased, removing standalone numbers and punctuation
-        const rawTokens = text.toLowerCase().match(/[\p{L}\p{N}'-]+/gu) || [];
+        // Extract words, lowercased, preserving Unicode combining marks
+        const rawTokens = text.toLowerCase().match(/[\p{L}\p{M}\p{N}'-]+/gu) || [];
         const minLen = parseInt(minLenInput.value, 10) || 1;
         const ignoreStop = stopWordsCheckbox.checked;
 
@@ -128,6 +128,9 @@ export function init() {
         input.value = `Hello world.
 Hello everyone.
 HELLO to the entire world!`;
+        sortSelect.value = 'freq-desc';
+        minLenInput.value = '1';
+        stopWordsCheckbox.checked = false;
         analyze();
     });
 
@@ -141,6 +144,8 @@ HELLO to the entire world!`;
             const orig = copyBtn.textContent;
             copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        }).catch(() => {
+            alert('Failed to copy to clipboard.');
         });
     });
 

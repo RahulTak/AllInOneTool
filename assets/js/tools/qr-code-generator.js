@@ -64,7 +64,7 @@ export function init() {
         if (typeof QRious !== 'undefined') {
             const qr = new QRious({
                 element: canvas,
-                value: val || 'AllInOneTool',
+                value: val || 'UtilnexPro',
                 size: size,
                 foreground: fg,
                 background: bg,

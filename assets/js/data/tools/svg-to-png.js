@@ -4,7 +4,7 @@ export const config = {
     "slug": "svg-to-png",
     "category": "image",
     "categoryName": "Image Tools",
-    "seoTitle": "SVG to PNG Converter – Free Image Tool | AllInOneTool",
+    "seoTitle": "SVG to PNG Converter – Free Image Tool | UtilnexPro",
     "metaDescription": "Use our free, premium SVG to PNG Converter to convert svg files into png format. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "svg to png converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the SVG to PNG Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

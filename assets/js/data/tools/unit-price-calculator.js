@@ -4,7 +4,7 @@ export const config = {
     "slug": "unit-price-calculator",
     "category": "calculator",
     "categoryName": "Calculators",
-    "seoTitle": "Unit Price Calculator – Calculate Online Free | AllInOneTool",
+    "seoTitle": "Unit Price Calculator – Calculate Online Free | UtilnexPro",
     "metaDescription": "Use our free, premium Unit Price Calculator to compare pricing ratios to see which package represents the best deal. Fast, accurate, and 100% client-side wit...",
     "primaryKeyword": "unit price calculator",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Unit Price Calculator completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

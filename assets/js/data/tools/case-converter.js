@@ -4,7 +4,7 @@ export const config = {
     "slug": "case-converter",
     "category": "text",
     "categoryName": "Text Tools",
-    "seoTitle": "Case Converter – Online Text Tool Free | AllInOneTool",
+    "seoTitle": "Case Converter – Online Text Tool Free | UtilnexPro",
     "metaDescription": "Use our free, premium Case Converter to convert text to uppercase, lowercase, title case, or sentence case. Fast, accurate, and 100% client-side with zero se...",
     "primaryKeyword": "case converter",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Case Converter completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

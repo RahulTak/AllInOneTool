@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Gradient Generator – Free Online Tool | AllInOneTool</title>
+    <title>CSS Gradient Generator – Free Online Tool | UtilnexPro</title>
     <meta name="description" content="Use our free, premium CSS Gradient Generator to create linear or radial css background gradient codes. Fast, accurate, and 100% client-side with zero server...">
     <meta name="keywords" content="css gradient generator, online css gradient generator, free css gradient generator, color tools, css gradient generator online free">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://allinonetool.com/tools/gradient-generator.html">
+    <link rel="canonical" href="https://utilnexpro.com/tools/gradient-generator.html">
     <meta name="tool-id" content="gradient-generator">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/utilnexpro_logo.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CSS Gradient Generator – Free Online Tool | AllInOneTool">
+    <meta property="og:title" content="CSS Gradient Generator – Free Online Tool | UtilnexPro">
     <meta property="og:description" content="Use our free, premium CSS Gradient Generator to create linear or radial css background gradient codes. Fast, accurate, and 100% client-side with zero server...">
-    <meta property="og:url" content="https://allinonetool.com/tools/gradient-generator.html">
-    <meta property="og:image" content="https://allinonetool.com/assets/images/og-banner.png">
-    <meta property="og:site_name" content="AllInOneTool">
+    <meta property="og:url" content="https://utilnexpro.com/tools/gradient-generator.html">
+    <meta property="og:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
+    <meta property="og:site_name" content="UtilnexPro">
     
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CSS Gradient Generator – Free Online Tool | AllInOneTool">
+    <meta name="twitter:title" content="CSS Gradient Generator – Free Online Tool | UtilnexPro">
     <meta name="twitter:description" content="Use our free, premium CSS Gradient Generator to create linear or radial css background gradient codes. Fast, accurate, and 100% client-side with zero server...">
-    <meta name="twitter:image" content="https://allinonetool.com/assets/images/og-banner.png">
+    <meta name="twitter:image" content="https://utilnexpro.com/assets/images/utilnexpro_full_brand_logo.jpg">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,26 +38,26 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://allinonetool.com/"
+                    "item": "https://utilnexpro.com/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Color Tools",
-                    "item": "https://allinonetool.com/categories/color-tools.html"
+                    "item": "https://utilnexpro.com/categories/color-tools.html"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "CSS Gradient Generator",
-                    "item": "https://allinonetool.com/tools/gradient-generator.html"
+                    "item": "https://utilnexpro.com/tools/gradient-generator.html"
                 }
             ]
         },
         {
             "@type": "WebApplication",
             "name": "CSS Gradient Generator",
-            "url": "https://allinonetool.com/tools/gradient-generator.html",
+            "url": "https://utilnexpro.com/tools/gradient-generator.html",
             "description": "Use our free, premium CSS Gradient Generator to create linear or radial css background gradient codes. Fast, accurate, and 100% client-side with zero server...",
             "applicationCategory": "Color ToolsApplication",
             "operatingSystem": "All",
@@ -82,7 +84,7 @@
                     "name": "Is the CSS Gradient Generator completely free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+                        "text": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
                     }
                 },
                 {
@@ -124,6 +126,7 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="grad-error" class="status-msg error" style="display:none;"></div>
                 <div class="options-grid">
                     <div class="form-group">
                         <label for="grad-type">Gradient Type</label>
@@ -133,7 +136,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="grad-angle">Angle (Degrees)</label>
+                        <label for="grad-angle">Angle (0–360 Degrees)</label>
                         <input type="number" id="grad-angle" class="input-control" value="90" min="0" max="360">
                     </div>
                 </div>
@@ -166,12 +169,12 @@
                 <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; margin-bottom:1.5rem; font-size:0.875rem;">
                     <li><a href="../index.html">Home</a></li>
                     <li>/</li>
-                    <li><a href="https://allinonetool.com/categories/color-tools.html">Color Tools</a></li>
+                    <li><a href="https://utilnexpro.com/categories/color-tools.html">Color Tools</a></li>
                     <li>/</li>
                     <li aria-current="page">CSS Gradient Generator</li>
                 </ol>
             </nav>
-            <h1>CSS Gradient Generator – Free Online Tool | AllInOneTool</h1>
+            <h1>CSS Gradient Generator – Free Online Tool | UtilnexPro</h1>
             <p style="font-size:1.1rem; line-height:1.7; color:var(--text-secondary);">Create linear or radial CSS background gradient codes.</p>
             <hr style="margin:2rem 0; border:0; border-top:1px solid var(--border-color);">
             <h2>How to Use CSS Gradient Generator</h2>
@@ -224,7 +227,7 @@
                     <span class="faq-icon">+</span>
                 </div>
                 <div class="faq-answer" style="padding:0 1.25rem 1rem; font-size:0.9rem; line-height:1.6; color:var(--text-secondary);">
-                    <p>Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements.</p>
+                    <p>Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements.</p>
                 </div>
             </div>
         

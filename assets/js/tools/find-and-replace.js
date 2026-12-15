@@ -24,10 +24,10 @@ export function init() {
 
         let pattern = escapeRegex(query);
         if (wholeCheckbox.checked) {
-            pattern = '\\b' + pattern + '\\b';
+            pattern = '(?<![\\p{L}\\p{M}\\p{N}_])' + pattern + '(?![\\p{L}\\p{M}\\p{N}_])';
         }
 
-        let flags = isGlobal ? 'g' : '';
+        let flags = isGlobal ? 'gu' : 'u';
         if (!caseCheckbox.checked) flags += 'i';
 
         return new RegExp(pattern, flags);
@@ -59,7 +59,7 @@ export function init() {
         const matches = text.match(buildRegex(true));
         const totalMatches = matches ? matches.length : 0;
 
-        output.value = text.replace(re, rep);
+        output.value = text.replace(re, () => rep);
 
         if (replaceAll) {
             countBadge.textContent = totalMatches + (totalMatches === 1 ? ' replacement made' : ' replacements made');
@@ -104,6 +104,8 @@ Hello Sarah.`;
             const orig = copyBtn.textContent;
             copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        }).catch(() => {
+            alert('Failed to copy to clipboard.');
         });
     });
 

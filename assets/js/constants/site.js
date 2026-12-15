@@ -1,23 +1,18 @@
 export const SITE_CONFIG = {
-    name: 'AllInOneTool',
-    title: 'AllInOneTool - Free Premium Online Tools',
-    description: 'Access 150+ free, premium, fast, and secure client-side tools for PDF editing, image conversion, developer utilities, ciphers, calculators, and text analysis.',
-    url: 'https://allinonetool.com',
+    name: 'UtilnexPro',
+    tagline: 'Professional Tools. Completely Free.',
+    title: '170+ Free Online Tools – Image, PDF, Calculators & More | UtilnexPro',
+    description: 'Explore 170+ free online tools with UtilnexPro. Convert images and PDFs, compress files, calculate, generate passwords and more. Enjoy privacy-focused browser-based tools, free for everyone.',
+    url: 'https://utilnexpro.com',
     logo: {
-        text: 'A',
-        name: 'AllInOneTool'
+        text: 'UN',
+        name: 'UtilnexPro',
+        squareUrl: 'assets/images/utilnexpro_logo.jpg',
+        squareLightUrl: 'assets/images/utilnexpro_logo_light_mode.jpg',
+        fullUrl: 'assets/images/utilnexpro_full_brand_logo.jpg',
+        fullLightUrl: 'assets/images/utilnexpro_full_brand_logo_light_mode.jpg'
     },
-    contact: {
-        email: 'support@allinonetool.com',
-        address: 'Silicon Valley, California, USA'
-    },
-    social: {
-        twitter: 'https://twitter.com/allinonetool',
-        facebook: 'https://facebook.com/allinonetool',
-        github: 'https://github.com/allinonetool',
-        youtube: 'https://youtube.com/allinonetool'
-    },
-    copyright: `© ${new Date().getFullYear()} AllInOneTool. All rights reserved.`,
+    copyright: `© ${new Date().getFullYear()} UtilnexPro. All rights reserved.`,
     navigation: [
         { name: 'Home', path: '/' },
         { name: 'Categories', path: '/#categories' },

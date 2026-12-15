@@ -4,7 +4,7 @@ export const config = {
     "slug": "qr-code-scanner",
     "category": "developer",
     "categoryName": "Developer Tools",
-    "seoTitle": "QR Code Scanner – Free Developer Utility | AllInOneTool",
+    "seoTitle": "QR Code Scanner – Free Developer Utility | UtilnexPro",
     "metaDescription": "Use our free, premium QR Code Scanner to scan and decode qr codes from image files or real-time camera feeds. Fast, accurate, and 100% client-side with zero...",
     "primaryKeyword": "qr code scanner",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the QR Code Scanner completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",

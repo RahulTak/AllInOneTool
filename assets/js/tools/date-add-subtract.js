@@ -13,9 +13,16 @@ export function init() {
 
     if (!startInput || !calcBtn) return;
 
+    function formatLocalIso(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
     // Set today as default start
     const today = new Date();
-    startInput.value = today.toISOString().split('T')[0];
+    startInput.value = formatLocalIso(today);
 
     function calculate() {
         errBox.style.display = 'none';
@@ -25,6 +32,8 @@ export function init() {
         if (!startVal) {
             errBox.textContent = 'Please choose a valid Start Date.';
             errBox.style.display = 'block';
+            resMain.textContent = '-';
+            resIso.textContent = '-';
             return;
         }
 
@@ -61,7 +70,7 @@ export function init() {
 
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         resMain.textContent = finalDate.toLocaleDateString('en-US', options);
-        resIso.textContent = finalDate.toISOString().split('T')[0];
+        resIso.textContent = formatLocalIso(finalDate);
     }
 
     [startInput, opInput, yInput, mInput, wInput, dInput].forEach(el => {
@@ -71,7 +80,7 @@ export function init() {
 
     calcBtn.addEventListener('click', calculate);
     resetBtn.addEventListener('click', () => {
-        startInput.value = new Date().toISOString().split('T')[0];
+        startInput.value = formatLocalIso(new Date());
         opInput.value = 'add';
         yInput.value = '0';
         mInput.value = '2';

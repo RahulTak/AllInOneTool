@@ -31,17 +31,33 @@ export function init() {
     });
 
     function process(file) {
+        const isSupported = /^image\/(jpeg|jpg|tiff)$/i.test(file.type) || /\.(jpe?g|tiff?)$/i.test(file.name);
+        if (!isSupported) {
+            alert('Please upload a valid JPEG or TIFF image to extract EXIF metadata.');
+            input.value = '';
+            return;
+        }
+
         dropzone.style.display = 'none';
         workspace.style.display = 'flex';
         table.innerHTML = '<tr><td colspan="2" style="text-align:center;">Extracting EXIF...</td></tr>';
 
         const reader = new FileReader();
+        reader.onerror = function() {
+            table.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:1.5rem; color:var(--error-color);">Failed to read the selected image file.</td></tr>';
+        };
         reader.onload = function(e) {
             const img = new Image();
-            img.src = e.target.result;
+            img.onerror = function() {
+                table.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:1.5rem; color:var(--error-color);">Unable to decode image. File may be corrupt or unsupported.</td></tr>';
+            };
             img.onload = () => {
+                if (typeof EXIF === 'undefined') {
+                    table.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:1.5rem; color:var(--error-color);">EXIF parser library is unavailable.</td></tr>';
+                    return;
+                }
                 EXIF.getData(img, function() {
-                    const tags = EXIF.getAllTags(img);
+                    const tags = EXIF.getAllTags(img) || {};
                     if (Object.keys(tags).length === 0) {
                         table.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:1.5rem; color:var(--text-tertiary);">No EXIF metadata available.</td></tr>';
                         return;
@@ -66,6 +82,7 @@ export function init() {
                     }).join('');
                 });
             };
+            img.src = e.target.result;
         };
         reader.readAsDataURL(file);
     }

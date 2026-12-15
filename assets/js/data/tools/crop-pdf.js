@@ -4,7 +4,7 @@ export const config = {
     "slug": "crop-pdf",
     "category": "pdf",
     "categoryName": "PDF Tools",
-    "seoTitle": "Crop PDF Margins – Free PDF Tool | AllInOneTool",
+    "seoTitle": "Crop PDF Margins – Free PDF Tool | UtilnexPro",
     "metaDescription": "Use our free, premium Crop PDF Margins to trim document borders and crop page size envelopes. Fast, accurate, and 100% client-side with zero server uploads.",
     "primaryKeyword": "crop pdf margins",
     "secondaryKeywords": [
@@ -40,7 +40,7 @@ export const config = {
         },
         {
             "question": "Is the Crop PDF Margins completely free?",
-            "answer": "Yes. All tools on AllInOneTool are completely free to use with unlimited daily access and no registration requirements."
+            "answer": "Yes. All tools on UtilnexPro are completely free to use with unlimited daily access and no registration requirements."
         },
         {
             "question": "Are my files or data uploaded to your server?",
