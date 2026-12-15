@@ -4,10 +4,10 @@ export const ADS_CONFIG = {
     publisherId: 'ca-pub-5209652168138797',
     // Configure real numeric AdSense ad-unit IDs here once created in Google AdSense.
     slots: {
-        home_top_banner: '',
-        header_banner: '',
-        sidebar: '',
-        in_content: ''
+        home_top_banner: '8746607603',
+        header_banner: '6612553807',
+        sidebar: '1171515703',
+        in_content: '3088241767'
     },
     placements: [
         { selector: '#home-top-ad', slotKey: 'home_top_banner', format: 'auto' },
