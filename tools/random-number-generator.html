@@ -126,6 +126,7 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="rand-error" class="status-msg error" style="display:none;"></div>
             <div class="options-grid">
                 <div class="form-group">
                     <label for="rand-min">Minimum Limit</label>
@@ -136,17 +137,24 @@
                     <input type="number" id="rand-max" class="input-control" value="100">
                 </div>
                 <div class="form-group">
-                    <label for="rand-quantity">Quantity</label>
+                    <label for="rand-quantity">Quantity (1-1000)</label>
                     <input type="number" id="rand-quantity" class="input-control" value="5" min="1" max="1000">
+                </div>
+                <div class="form-group" style="justify-content:center;">
+                    <label style="cursor:pointer; display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="rand-unique"> Unique Numbers Only
+                    </label>
                 </div>
             </div>
 
-            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; text-align:center; font-size:1.5rem; font-weight:800; color:var(--primary-color);" id="rand-result">
+            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1.25rem; margin-top:1.5rem; text-align:center; font-size:1.5rem; font-weight:800; color:var(--primary-color); overflow-wrap:anywhere;" id="rand-result">
                 -
             </div>
 
             <div class="action-row" style="margin-top:1.5rem;">
-                <button class="btn btn-primary" id="rand-btn-generate" style="width:100%;">Generate Random Numbers</button>
+                <button type="button" class="btn btn-secondary" id="rand-btn-reset">Reset</button>
+                <button type="button" class="btn btn-secondary" id="rand-btn-copy">Copy Result</button>
+                <button type="button" class="btn btn-primary" id="rand-btn-generate">Generate Random Numbers</button>
             </div>
         </div>
         

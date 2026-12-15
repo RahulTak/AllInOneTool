@@ -126,18 +126,25 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
-            <div style="display:flex; justify-content:center; align-items:center; margin:2rem 0;">
+            <div id="coin-error" class="status-msg error" style="display:none;"></div>
+            <div style="display:flex; justify-content:center; align-items:center; margin:1.5rem 0;">
                 <div id="coin-visual-flip" style="width:120px; height:120px; border-radius:50%; background:#e2e8f0; border:6px solid #94a3b8; display:flex; justify-content:center; align-items:center; font-size:1.5rem; font-weight:800; color:#475569; transition: transform 0.3s ease;">
                     Flip
                 </div>
             </div>
 
+            <div class="form-group" style="max-width:220px; margin:0 auto 1rem auto;">
+                <label for="coin-flips-qty">Flips per Click (1-1000)</label>
+                <input type="number" id="coin-flips-qty" class="input-control" value="1" min="1" max="1000">
+            </div>
+
             <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem; text-align:center; margin-bottom:1.5rem;" id="coin-totals">
-                Heads: 0 | Tails: 0
+                Heads: 0 (0.0%) | Tails: 0 (0.0%) | Total: 0
             </div>
 
             <div class="action-row">
-                <button class="btn btn-primary" id="coin-btn-flip-action" style="width:100%;">Flip Coin</button>
+                <button type="button" class="btn btn-secondary" id="coin-btn-reset">Reset Stats</button>
+                <button type="button" class="btn btn-primary" id="coin-btn-flip-action">Flip Coin</button>
             </div>
         </div>
         

@@ -8,6 +8,7 @@ export function init() {
     const playBtn = document.getElementById('audio-play');
     const pauseBtn = document.getElementById('audio-pause');
     const stopBtn = document.getElementById('audio-stop');
+    const copyBtn = document.getElementById('audio-copy');
     const clearBtn = document.getElementById('audio-clear');
     const resetBtn = document.getElementById('audio-reset');
 
@@ -67,8 +68,11 @@ export function init() {
             wordSpan.style.borderRadius = 'var(--radius-sm)';
             wordSpan.style.background = 'var(--bg-secondary)';
             
-            for (let i = 0; i < word.length; i++) {
-                const char = word[i];
+            const chars = typeof Intl !== 'undefined' && Intl.Segmenter
+                ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(word), s => s.segment)
+                : Array.from(word);
+
+            for (const char of chars) {
                 const upper = char.toUpperCase();
                 
                 if (dict[upper]) {
@@ -212,6 +216,14 @@ export function init() {
     playBtn.addEventListener('click', startPlayback);
     pauseBtn.addEventListener('click', pausePlayback);
     stopBtn.addEventListener('click', stopPlayback);
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            if (synthSequence.length === 0) return;
+            const textOut = synthSequence.map(item => item.text).join(' ');
+            navigator.clipboard.writeText(textOut).then(() => alert('Copied NATO spelling result!')).catch(() => {});
+        });
+    }
 
     clearBtn.addEventListener('click', () => {
         stopPlayback();

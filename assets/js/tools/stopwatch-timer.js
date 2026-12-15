@@ -81,27 +81,58 @@ export function init() {
     const tmStartBtn = document.getElementById('timer-start');
     const tmResetBtn = document.getElementById('timer-reset');
     const tmBar = document.getElementById('timer-bar');
+    const tmErr = document.getElementById('timer-error');
+
+    function showTimerError(msg) {
+        if (tmErr) {
+            tmErr.textContent = msg;
+            tmErr.style.display = 'block';
+        }
+    }
+
+    function clearTimerError() {
+        if (tmErr) {
+            tmErr.textContent = '';
+            tmErr.style.display = 'none';
+        }
+    }
 
     tmStartBtn.addEventListener('click', () => {
+        clearTimerError();
         if (tmInterval) {
             clearInterval(tmInterval);
             tmInterval = null;
             tmStartBtn.textContent = 'Resume';
         } else {
             if (tmRemaining === 0) {
-                const hrs = parseInt(tmH.value) || 0;
-                const mins = parseInt(tmM.value) || 0;
-                const secs = parseInt(tmS.value) || 0;
+                const rawH = tmH.value.trim() || '0';
+                const rawM = tmM.value.trim() || '0';
+                const rawS = tmS.value.trim() || '0';
+                if (!/^-?\d+$/.test(rawH) || !/^-?\d+$/.test(rawM) || !/^-?\d+$/.test(rawS)) {
+                    showTimerError('Enter valid non-negative integer values for Hours, Minutes, and Seconds.');
+                    return;
+                }
+                const hrs = parseInt(rawH, 10);
+                const mins = parseInt(rawM, 10);
+                const secs = parseInt(rawS, 10);
+                if (hrs < 0 || mins < 0 || secs < 0) {
+                    showTimerError('Timer duration cannot contain negative values.');
+                    return;
+                }
                 tmTotal = (hrs * 3600 + mins * 60 + secs) * 1000;
+                if (tmTotal <= 0) {
+                    showTimerError('Please enter a timer duration greater than 0 seconds.');
+                    return;
+                }
                 tmRemaining = tmTotal;
             }
-            if (tmRemaining <= 0) return;
             tmInterval = setInterval(updateTimer, 100);
             tmStartBtn.textContent = 'Pause';
         }
     });
 
     tmResetBtn.addEventListener('click', () => {
+        clearTimerError();
         clearInterval(tmInterval);
         tmInterval = null;
         tmRemaining = 0;

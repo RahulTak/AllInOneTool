@@ -126,6 +126,7 @@
     <div id="tool-workspace">
         
         <div class="tool-workspace">
+            <div id="dice-error" class="status-msg error" style="display:none;"></div>
             <div class="options-grid">
                 <div class="form-group">
                     <label for="dice-qty-select">Dice Quantity (1-10)</label>
@@ -148,8 +149,11 @@
                 Roll values: -
             </div>
 
+            <div id="dice-history" style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.75rem; display:none;"></div>
+
             <div class="action-row" style="margin-top:1.5rem;">
-                <button class="btn btn-primary" id="dice-btn-action" style="width:100%;">Roll Dice</button>
+                <button type="button" class="btn btn-secondary" id="dice-btn-reset">Reset</button>
+                <button type="button" class="btn btn-primary" id="dice-btn-action">Roll Dice</button>
             </div>
         </div>
         
