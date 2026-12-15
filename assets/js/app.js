@@ -10,6 +10,7 @@ import { SITE_CONFIG } from './constants/site.js';
 import { CATEGORIES } from './data/categories.js';
 import { renderToolCard } from './components/tool-card.js';
 import { initAnalytics } from './analytics.js';
+import { initAdSense } from './adsense.js';
 
 // Apply saved/preferred theme immediately to avoid light-to-dark transition flash
 (function applyInitialTheme() {
@@ -66,6 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     initAnalytics();
+    initAdSense();
 });
 
 async function assembleToolPage(toolId, toolsSummary, pathPrefix) {
