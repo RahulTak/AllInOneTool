@@ -259,6 +259,10 @@ function assembleStaticPage(path, toolsSummary, pathPrefix) {
     if (homeSearchInput && homeSearchSuggestions) {
         initSearch(homeSearchInput, homeSearchSuggestions, toolsSummary, pathPrefix);
     }
+
+    if (document.querySelector('.faq-item')) {
+        initFaqAccordion();
+    }
 }
 
 function renderHomepageTools(toolsSummary, pathPrefix, categoryId = 'popular') {
