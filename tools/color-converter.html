@@ -126,24 +126,47 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="color-conv-error" class="status-msg error" style="display:none;"></div>
                 <div class="options-grid">
                     <div class="form-group">
                         <label for="color-hex">HEX</label>
-                        <input type="text" id="color-hex" class="input-control" value="#6366f1">
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="color-hex" class="input-control" value="#6366f1" placeholder="#6366f1">
+                            <button type="button" class="btn btn-secondary copy-fmt-btn" data-target="color-hex" style="padding:0.5rem 0.75rem;">Copy</button>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="color-rgb">RGB</label>
-                        <input type="text" id="color-rgb" class="input-control" value="rgb(99, 102, 241)">
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="color-rgb" class="input-control" value="rgb(99, 102, 241)" placeholder="rgb(99, 102, 241)">
+                            <button type="button" class="btn btn-secondary copy-fmt-btn" data-target="color-rgb" style="padding:0.5rem 0.75rem;">Copy</button>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="color-hsl">HSL</label>
-                        <input type="text" id="color-hsl" class="input-control" value="hsl(239, 84%, 67%)">
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="color-hsl" class="input-control" value="hsl(239, 84%, 67%)" placeholder="hsl(239, 84%, 67%)">
+                            <button type="button" class="btn btn-secondary copy-fmt-btn" data-target="color-hsl" style="padding:0.5rem 0.75rem;">Copy</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="color-cmyk">CMYK</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="color-cmyk" class="input-control" value="cmyk(59%, 58%, 0%, 5%)" placeholder="cmyk(59%, 58%, 0%, 5%)">
+                            <button type="button" class="btn btn-secondary copy-fmt-btn" data-target="color-cmyk" style="padding:0.5rem 0.75rem;">Copy</button>
+                        </div>
                     </div>
                 </div>
 
                 <div style="display:flex; justify-content:center; align-items:center; flex-direction:column; margin: 1.5rem 0; gap:1rem;">
                     <input type="color" id="picker-color" value="#6366f1" style="width:100px; height:80px; border-radius:var(--radius-md); border:1px solid var(--border-color); cursor:pointer; padding:0;">
                     <div id="color-preview-block" style="width: 150px; height: 50px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: rgb(99, 102, 241);"></div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" class="btn btn-secondary" id="color-conv-clear">Clear</button>
+                    <button type="button" class="btn btn-secondary" id="color-conv-reset">Reset</button>
+                    <button type="button" class="btn btn-primary" id="color-conv-copy-all">Copy All</button>
                 </div>
             </div>
             

@@ -126,23 +126,27 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="extract-error" class="status-msg error" style="display:none;"></div>
                 <div class="upload-zone" id="color-upload-zone">
                     <span class="upload-icon">📷</span>
                     <div class="upload-text">
                         <h4>Click or Drag & Drop Image here</h4>
-                        <p>Extract major dominant colors from photos</p>
+                        <p>Extract major dominant colors from photos (JPG, PNG, WebP, GIF)</p>
                     </div>
-                    <input type="file" class="upload-input" id="color-file-input" accept="image/jpeg,image/png,image/webp">
+                    <input type="file" class="upload-input" id="color-file-input" accept="image/jpeg,image/png,image/webp,image/gif">
                 </div>
 
                 <div id="color-extract-workspace" style="display:none; flex-direction:column; gap:1.5rem;">
                     <div style="display:flex; justify-content:center; align-items:center;">
-                        <img id="extract-image-preview" style="max-height:200px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                        <img id="extract-image-preview" alt="Uploaded image preview" style="max-height:200px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
                     </div>
                     
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
                         <h3>Dominant Color Palette</h3>
-                        <button class="btn btn-secondary" id="download-palette-json">Download JSON</button>
+                        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-secondary" id="extract-reset">Upload Another</button>
+                            <button type="button" class="btn btn-secondary" id="download-palette-json">Download JSON</button>
+                        </div>
                     </div>
                     <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;" id="palette-colors-row"></div>
                 </div>

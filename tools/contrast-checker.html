@@ -126,6 +126,7 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="contrast-error" class="status-msg error" style="display:none;"></div>
                 <div class="options-grid">
                     <div class="form-group">
                         <label for="color-fg">Text Color (Foreground)</label>
@@ -147,10 +148,10 @@
                     Sample Text Preview (Click and change colors)
                 </div>
 
-                <div class="options-grid" style="grid-template-columns: repeat(4, 1fr); text-align: center;">
+                <div class="contrast-results-grid">
                     <div class="form-group">
                         <label>Contrast Ratio</label>
-                        <h2 id="contrast-ratio" style="font-weight:800; font-size: 1.75rem;">1.0:1</h2>
+                        <h2 id="contrast-ratio" style="font-weight:800; font-size: 1.6rem;">1.00:1</h2>
                     </div>
                     <div class="form-group">
                         <label>AA Normal</label>
@@ -164,6 +165,16 @@
                         <label>AA Large</label>
                         <span class="badge" id="wcag-aa-large" style="padding:0.25rem 0.5rem; border-radius:var(--radius-xs); font-weight:700; display:block;">FAIL</span>
                     </div>
+                    <div class="form-group">
+                        <label>AAA Large</label>
+                        <span class="badge" id="wcag-aaa-large" style="padding:0.25rem 0.5rem; border-radius:var(--radius-xs); font-weight:700; display:block;">FAIL</span>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" class="btn btn-secondary" id="contrast-swap">Swap Colors</button>
+                    <button type="button" class="btn btn-secondary" id="contrast-reset">Reset</button>
+                    <button type="button" class="btn btn-primary" id="contrast-copy">Copy Report</button>
                 </div>
             </div>
             

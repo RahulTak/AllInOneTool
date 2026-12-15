@@ -227,6 +227,29 @@ textarea.input-control {
         min-width: 0;
         font-size: 0.875rem;
     }
+
+    .tool-workspace .contrast-results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        padding: 1rem;
+        gap: 1rem;
+    }
+}
+
+.contrast-results-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    background-color: var(--bg-primary);
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+@media (max-width: 359px) {
+    .tool-workspace .contrast-results-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
 }
 
 @media (max-width: 359px) {

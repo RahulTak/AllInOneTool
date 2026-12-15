@@ -126,24 +126,35 @@
     <div id="tool-workspace">
         
             <div class="tool-workspace">
+                <div id="scheme-error" class="status-msg error" style="display:none;"></div>
                 <div class="options-grid">
                     <div class="form-group">
-                        <label for="color-hex">HEX</label>
-                        <input type="text" id="color-hex" class="input-control" value="#6366f1">
+                        <label for="scheme-hex">Base Color (HEX)</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="color" id="scheme-picker" value="#3b82f6" style="width:50px; height:45px; border-radius:var(--radius-xs); border:1px solid var(--border-color); padding:0; cursor:pointer;">
+                            <input type="text" id="scheme-hex" class="input-control" value="#3b82f6" placeholder="#3b82f6">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label for="color-rgb">RGB</label>
-                        <input type="text" id="color-rgb" class="input-control" value="rgb(99, 102, 241)">
-                    </div>
-                    <div class="form-group">
-                        <label for="color-hsl">HSL</label>
-                        <input type="text" id="color-hsl" class="input-control" value="hsl(239, 84%, 67%)">
+                        <label for="scheme-mode">Harmony Mode</label>
+                        <select id="scheme-mode" class="input-control">
+                            <option value="complementary">Complementary</option>
+                            <option value="analogous">Analogous</option>
+                            <option value="triadic">Triadic</option>
+                            <option value="monochromatic">Monochromatic</option>
+                            <option value="split-complementary">Split-Complementary</option>
+                            <option value="tetradic">Tetradic</option>
+                        </select>
                     </div>
                 </div>
 
-                <div style="display:flex; justify-content:center; align-items:center; flex-direction:column; margin: 1.5rem 0; gap:1rem;">
-                    <input type="color" id="picker-color" value="#6366f1" style="width:100px; height:80px; border-radius:var(--radius-md); border:1px solid var(--border-color); cursor:pointer; padding:0;">
-                    <div id="color-preview-block" style="width: 150px; height: 50px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: rgb(99, 102, 241);"></div>
+                <div id="scheme-swatches" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:1rem;"></div>
+
+                <div class="action-row">
+                    <button type="button" class="btn btn-secondary" id="scheme-reset">Reset</button>
+                    <button type="button" class="btn btn-secondary" id="scheme-export-css">Export CSS</button>
+                    <button type="button" class="btn btn-secondary" id="scheme-export-json">Export JSON</button>
+                    <button type="button" class="btn btn-primary" id="scheme-copy-all">Copy All HEX</button>
                 </div>
             </div>
             
