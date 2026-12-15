@@ -4,6 +4,7 @@ export function init() {
     const escapeBtn = document.getElementById('html-esc-escape');
     const unescapeBtn = document.getElementById('html-esc-unescape');
     const reset = document.getElementById('html-esc-reset');
+    const copyBtn = document.getElementById('html-esc-copy');
 
     if (!input) return;
 
@@ -12,15 +13,15 @@ export function init() {
                   .replace(/</g, '&lt;')
                   .replace(/>/g, '&gt;')
                   .replace(/"/g, '&quot;')
-                  .replace(/'/g, '&#039;');
+                  .replace(/'/g, '&#39;');
     }
 
     function unescapeHtml(str) {
-        return str.replace(/&amp;/g, '&')
-                  .replace(/&lt;/g, '<')
+        return str.replace(/&lt;/g, '<')
                   .replace(/&gt;/g, '>')
                   .replace(/&quot;/g, '"')
-                  .replace(/&#039;/g, "'");
+                  .replace(/&#0*39;|&apos;/g, "'")
+                  .replace(/&amp;/g, '&');
     }
 
     escapeBtn.addEventListener('click', () => {
@@ -35,4 +36,17 @@ export function init() {
         input.value = '';
         output.value = '';
     });
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            if (!output.value) return;
+            navigator.clipboard.writeText(output.value).then(() => {
+                const orig = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+            }).catch(() => {
+                alert('Failed to copy to clipboard.');
+            });
+        });
+    }
 }

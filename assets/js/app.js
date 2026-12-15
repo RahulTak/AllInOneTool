@@ -10,6 +10,13 @@ import { SITE_CONFIG } from './constants/site.js';
 import { CATEGORIES } from './data/categories.js';
 import { renderToolCard } from './components/tool-card.js';
 
+// Apply saved/preferred theme immediately to avoid light-to-dark transition flash
+(function applyInitialTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+})();
+
 // DOM ready
 document.addEventListener('DOMContentLoaded', async () => {
     // Determine path level prefix (e.g. for /tools/ pages, prefix is '../')

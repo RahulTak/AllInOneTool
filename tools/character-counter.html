@@ -133,21 +133,39 @@
 
             <div class="options-grid" style="grid-template-columns: repeat(4, 1fr); text-align: center;">
                 <div class="form-group">
-                    <label>Characters</label>
+                    <label>Characters (UTF-16)</label>
                     <h2 style="font-size: 2rem; font-weight: 800;" id="cc-char-total">0</h2>
+                </div>
+                <div class="form-group">
+                    <label>Code Points</label>
+                    <h2 style="font-size: 2rem; font-weight: 800;" id="cc-codepoints">0</h2>
                 </div>
                 <div class="form-group">
                     <label>No Spaces</label>
                     <h2 style="font-size: 2rem; font-weight: 800;" id="cc-char-nospaces">0</h2>
                 </div>
                 <div class="form-group">
+                    <label>UTF-8 Bytes</label>
+                    <h2 style="font-size: 2rem; font-weight: 800;" id="cc-bytes">0</h2>
+                </div>
+                <div class="form-group">
                     <label>Words</label>
                     <h2 style="font-size: 2rem; font-weight: 800;" id="cc-words-total">0</h2>
+                </div>
+                <div class="form-group">
+                    <label>Lines</label>
+                    <h2 style="font-size: 2rem; font-weight: 800;" id="cc-lines">0</h2>
                 </div>
                 <div class="form-group">
                     <label>Reading Time</label>
                     <h2 style="font-size: 2rem; font-weight: 800;" id="cc-read-time">0m</h2>
                 </div>
+            </div>
+
+            <div class="action-row" style="margin-top: 1.5rem;">
+                <button class="btn btn-secondary" id="cc-btn-clear">Clear</button>
+                <button class="btn btn-secondary" id="cc-btn-reset">Reset</button>
+                <button class="btn btn-primary" id="cc-btn-copy">Copy Text</button>
             </div>
         </div>
         
