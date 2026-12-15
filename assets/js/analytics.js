@@ -1,0 +1,30 @@
+const GA4_MEASUREMENT_ID = 'G-350HNGXEYC';
+
+/**
+ * Initializes Google Analytics 4 once per page load without custom input tracking.
+ */
+export function initAnalytics() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    if (window.__utilnexGa4Initialized) return;
+    window.__utilnexGa4Initialized = true;
+
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+        window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+        };
+    }
+
+    if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"]`)) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
+        document.head.appendChild(script);
+    }
+
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_MEASUREMENT_ID, {
+        page_location: window.location.origin + window.location.pathname,
+        page_path: window.location.pathname
+    });
+}
