@@ -1,16 +1,18 @@
 export const ADS_CONFIG = {
-    enabled: false, // Disabled by default as requested. Enable to load real AdSense scripts.
-    publisherId: 'ca-pub-1234567890123456',
+    enabled: true,
+    autoAds: false,
+    publisherId: 'ca-pub-5209652168138797',
+    // Configure real numeric AdSense ad-unit IDs here once created in Google AdSense.
     slots: {
-        header_banner: '1111111111',
-        sidebar: '2222222222',
-        in_content: '3333333333',
-        footer_banner: '4444444444'
+        home_top_banner: '8746607603',
+        header_banner: '6612553807',
+        sidebar: '1171515703',
+        in_content: '3088241767'
     },
-    placeholders: {
-        header_banner: 'Banner Ad (728x90)',
-        sidebar: 'Sidebar Ad (300x250 or 300x600)',
-        in_content: 'Content Ad (Responsive)',
-        footer_banner: 'Bottom Banner Ad (728x90)'
-    }
+    placements: [
+        { selector: '#home-top-ad', slotKey: 'home_top_banner', format: 'auto' },
+        { selector: '#ad-header-banner', slotKey: 'header_banner', format: 'auto' },
+        { selector: '#ad-mid-banner', slotKey: 'in_content', format: 'auto' },
+        { selector: '#sidebar-ad-placeholder', slotKey: 'sidebar', format: 'auto' }
+    ]
 };
