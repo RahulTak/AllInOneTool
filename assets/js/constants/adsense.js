@@ -10,9 +10,9 @@ export const ADS_CONFIG = {
         in_content: '3088241767'
     },
     placements: [
-        { selector: '#home-top-ad', slotKey: 'home_top_banner', format: 'auto' },
-        { selector: '#ad-header-banner', slotKey: 'header_banner', format: 'auto' },
-        { selector: '#ad-mid-banner', slotKey: 'in_content', format: 'auto' },
+        { selector: '#home-top-ad', slotKey: 'home_top_banner', format: 'horizontal' },
+        { selector: '#ad-header-banner', slotKey: 'header_banner', format: 'horizontal' },
+        { selector: '#ad-mid-banner', slotKey: 'in_content', format: 'horizontal' },
         { selector: '#sidebar-ad-placeholder', slotKey: 'sidebar', format: 'auto' }
     ]
 };
