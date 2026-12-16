@@ -885,13 +885,12 @@
     align-items: center;
     justify-content: center;
     min-height: 90px;
-    padding: 1rem;
+    padding: 0.5rem;
     text-align: center;
     color: var(--text-tertiary);
     font-size: 0.75rem;
-    margin: 1.5rem 0;
+    margin: 1rem 0;
     position: relative;
-    overflow: hidden;
 }
 
 .ad-box::before {
@@ -903,12 +902,54 @@
     opacity: 0.6;
 }
 
+.ad-box.ad-box--mounted {
+    padding: 0;
+    border-style: solid;
+    background-color: transparent;
+}
+
+.ad-box.ad-box--mounted::before {
+    display: none;
+}
+
 .ad-box.ad-sidebar {
-    min-height: 250px;
+    min-height: 150px;
 }
 
 .ad-box.ad-banner {
     min-height: 90px;
+}
+
+.ad-box ins.adsbygoogle {
+    width: 100%;
+    max-width: 100%;
+}
+
+.ad-box ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
+
+.ad-box:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+}
+
+@media (max-width: 767px) {
+    .ad-box {
+        min-height: 64px;
+        margin: 0.75rem 0;
+    }
+
+    .ad-box.ad-banner {
+        min-height: 64px;
+    }
+
+    .ad-box.ad-sidebar {
+        min-height: 100px;
+    }
 }
 
 /* Newsletter section */

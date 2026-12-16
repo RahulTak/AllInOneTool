@@ -40,6 +40,7 @@ export function initAdSense() {
         if (container.querySelector('ins.adsbygoogle')) return;
 
         container.innerHTML = '';
+        container.classList.add('ad-box--mounted');
         const ins = document.createElement('ins');
         ins.className = 'adsbygoogle';
         ins.style.display = 'block';
@@ -47,7 +48,7 @@ export function initAdSense() {
         ins.setAttribute('data-ad-client', pubId);
         ins.setAttribute('data-ad-slot', slotId);
         ins.setAttribute('data-ad-format', format || 'auto');
-        ins.setAttribute('data-full-width-responsive', 'true');
+        ins.setAttribute('data-full-width-responsive', 'false');
         container.appendChild(ins);
 
         try {
